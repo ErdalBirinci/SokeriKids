@@ -70,6 +70,8 @@ export default {
   home: {
     title: 'Bienvenue sur Sokeri Kids',
     intro: 'Des coloriages, des jeux, des histoires et des cartes d’émotions gratuits pour les jeunes enfants qui ont le diabète de type 1 et pour les personnes qui s’en occupent.',
+    heroHi: 'Coucou\u202F!',
+    heroPrompt: 'À quoi veux-tu jouer aujourd’hui\u202F?',
     bandTitle: 'C’est pour qui aujourd’hui\u202F?',
     bandHelp: 'Choisis un âge. Tu peux le changer quand tu veux.',
     forChildTitle: 'Pour mon enfant',

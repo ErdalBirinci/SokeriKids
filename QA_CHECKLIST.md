@@ -35,6 +35,8 @@ and native/expert review remain unchecked.
       Arabic content still worked from the cache.
 - [x] Print output pagination in headless Chrome `Page.printToPDF` (A4 and Letter): exact page counts for Print Pack
       (58, 46, 60 Arabic, 64 Letter), coloring (8), family guide (8) and stories 6-8 (18).
+- [x] Home hero (D27): screenshots in English light and dark, Arabic RTL and at 375 px; all seven languages show no
+      clipped play-button labels and no horizontal overflow; the three play buttons open Coloring, Puzzles and Stories.
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
 - [ ] Not checked in Chromium: real print dialog and print preview window, physical printer output, ink saver on paper,
       printed stroke width, iOS/Safari/Firefox, real phone/touch, full keyboard-only pass, language suggestion banner,

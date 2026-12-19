@@ -69,6 +69,8 @@ export default {
   home: {
     title: 'Welcome to Sokeri Kids',
     intro: 'Free printable coloring pages, puzzles, stories and feelings cards for young children who have type 1 diabetes, and for the people who care for them.',
+    heroHi: 'Hi, friend!',
+    heroPrompt: 'What do you want to play today?',
     bandTitle: 'Who is this for today?',
     bandHelp: 'Pick an age band. You can change it at any time.',
     forChildTitle: 'For my child',

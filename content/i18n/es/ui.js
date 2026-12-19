@@ -69,6 +69,8 @@ export default {
   home: {
     title: 'Te damos la bienvenida a Sokeri Kids',
     intro: 'Páginas para colorear, pasatiempos, cuentos y tarjetas de emociones gratuitas para niñas y niños pequeños con diabetes tipo 1 y para quienes les cuidan.',
+    heroHi: '¡Hola!',
+    heroPrompt: '¿A qué quieres jugar hoy?',
     bandTitle: '¿Para quién es hoy?',
     bandHelp: 'Elige una edad. Puedes cambiarla cuando quieras.',
     forChildTitle: 'Para mi criatura',

@@ -1,13 +1,55 @@
-// Home screen: welcome, age band selector, three entry points and quick print tiles.
+// Home screen: playful hero for children, age band selector, three entry points and quick print tiles.
 import { h } from '../dom.js';
-import { screenHead, bandPicker, btn, card, grid, previewBox } from './parts.js';
-import { coloringPage, feelingsPages, certificatePage, puzzlePagesFor, sparkySvg, wobblySvg } from '../printables.js';
+import { bandPicker, btn, card, grid, previewBox } from './parts.js';
+import { coloringPage, feelingsPages, certificatePage, puzzlePagesFor } from '../printables.js';
 import { generateMazeFor } from '../puzzles/index.js';
+import { sceneSvg } from '../art/scenes.js';
+import { svgRoot } from '../art/svg.js';
+import { buildProp } from '../art/props.js';
+
+function playIcon(propName, idPrefix) {
+  return svgRoot('0 0 64 64', { mode: 'color', class: 'play-icon', 'aria-hidden': 'true' }, [
+    buildProp(propName, { mode: 'color', detail: 2, idPrefix, x: 32, y: 34, scale: 0.78 })
+  ]);
+}
+
+function playButton(ctx, route, label, propName, idPrefix) {
+  return h('button', {
+    type: 'button', class: 'play-btn', onClick: () => ctx.go(route)
+  }, [
+    playIcon(propName, idPrefix),
+    h('span', { class: 'play-label', text: label })
+  ]);
+}
 
 export function render(ctx) {
   const ui = ctx.ui;
   const band = ctx.settings.ageBand;
   const base = { bundle: ctx.bundle, settings: ctx.settings, site: ctx.site };
+
+  const heroScene = sceneSvg('cover', {
+    mode: 'color', detail: 2, character: ctx.settings.character, expression: 'happy',
+    idPrefix: 'home-hero', label: ui.art.sceneLabel
+  });
+  heroScene.classList.add('hero-scene');
+
+  const hero = h('section', { class: 'hero', 'aria-labelledby': 'home-title' }, [
+    h('span', { class: 'hero-spark hero-spark-1', 'aria-hidden': 'true', text: '\u2605' }),
+    h('span', { class: 'hero-spark hero-spark-2', 'aria-hidden': 'true', text: '\u2726' }),
+    h('span', { class: 'hero-spark hero-spark-3', 'aria-hidden': 'true', text: '\u2605' }),
+    h('div', { class: 'hero-text' }, [
+      h('p', { class: 'hero-hi', text: ui.home.heroHi }),
+      h('h1', { class: 'hero-title', id: 'home-title', text: ui.home.title }),
+      h('p', { class: 'hero-intro', text: ui.home.intro }),
+      h('p', { class: 'hero-prompt', text: ui.home.heroPrompt }),
+      h('div', { class: 'play-grid' }, [
+        playButton(ctx, 'coloring', ui.nav.coloring, 'balloon', 'home-play-coloring'),
+        playButton(ctx, 'puzzles', ui.nav.puzzles, 'star', 'home-play-puzzles'),
+        playButton(ctx, 'stories', ui.nav.stories, 'book', 'home-play-stories')
+      ])
+    ]),
+    h('div', { class: 'hero-art' }, [heroScene])
+  ]);
 
   const bandBox = h('div', { class: 'home-band' }, [
     h('h2', { class: 'section-title', text: ui.home.bandTitle }),
@@ -48,11 +90,7 @@ export function render(ctx) {
   ], 'tiles-grid');
 
   return h('div', { class: 'view view-home' }, [
-    screenHead(ui.home.title, ui.home.intro),
-    h('div', { class: 'home-art', 'aria-hidden': 'true' }, [
-      wobblySvg({ label: ui.art.wobblyLabel, idPrefix: 'home-wobbly' }),
-      sparkySvg({ label: ui.art.sparkyLabel, idPrefix: 'home-sparky' })
-    ]),
+    hero,
     bandBox,
     entries,
     h('section', { class: 'home-print' }, [h('h2', { class: 'section-title', text: ui.home.printNow }), tiles]),

@@ -8,6 +8,7 @@ A free, privacy-first, static, offline-capable website with printable and intera
 
 Included:
 
+- Home screen: a colorful welcome hero for children. It shows a `cover` scene with the child's custom character, Wobbly and Sparky, a greeting pill, the title and project intro, a short child-facing prompt and three large play buttons that open Coloring, Puzzles and Stories. Below it come the age band picker, the grown-up entry cards and the quick print tiles.
 - 8 SVG coloring pages (simple line art for 3-5, more detail for 6-8 and 9-12), printable, plus interactive coloring (tap or keyboard fill, 24-color palette, eraser, undo/redo up to 50, reset, PNG download 2480x3508, print colored page).
 - 5 puzzle types: mazes, word searches, matching (shadows, faces, situations), spot the difference, connect the dots. Seeded and deterministic, with answer keys, "New puzzle", print with or without answers.
 - Story A "Wobbly Visits" (3-5: 8 pages, 6-8: 10 pages, 9-12: 12 pages) and Story B "Sparky Asks Questions" (6-8: 8 pages, 9-12: 10 pages), each with colorable scenes, on-screen reader, print, and a final "note for grown-ups" page.
@@ -18,7 +19,7 @@ Included:
 - PWA: manifest, SVG icons, generated precache list, service worker, update banner, offline use after the first visit.
 - About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, licenses, language review status.
 - Accessibility baseline: skip link, landmarks, logical headings, visible focus, 48 px touch targets, reduced motion, dark mode, logical CSS for RTL, bidirectional text helpers for names.
-- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D26), TODO.md, QA_CHECKLIST.md, this report.
+- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D27), TODO.md, QA_CHECKLIST.md, this report.
 
 ## 2. Languages
 
@@ -78,6 +79,7 @@ Last run on the final worktree:
   - Print pagination in headless Chrome (separate temporary profile in the system temp folder, `Page.printToPDF` with `printBackground` and `preferCSSPageSize`): the PDF page count matched the expected count exactly in all seven scenarios: Print Pack English 6-8 on A4 = 58; Print Pack English 3-5 on A4 = 46; Print Pack Arabic 9-12 on A4 = 60; Print Pack English 9-12 on Letter = 64; coloring pages on A4 = 8; family guide on A4 = 8; both stories (English 6-8) on A4 = 18. The active stylesheet was `css/print-a4.css` for A4 and `css/print-letter.css` for Letter. No extra blank pages appeared. Temporary files were deleted.
   - Deployment: the repository `ErdalBirinci/SokeriKids` was created on GitHub (public, branch `master`), pushed, and GitHub Pages was enabled from the root folder.
   - Continuous checks: `.github/workflows/checks.yml` (GitHub Actions, Node.js 24) runs `node scripts/verify.mjs` and `node tests/run.mjs` on every push and pull request, with read-only repository permissions. The first run on `master` completed with conclusion `success` (both steps passed); local runs stayed green too.
+  - Home hero (D27): inspected as screenshots in English (light and dark), Arabic RTL and at 375 px. All seven languages were checked for clipped play-button labels and horizontal overflow (none). The three play buttons open `#coloring`, `#puzzles` and `#stories`. The browser console showed no errors from the new page (the two blob fetch errors in the log came from an earlier PNG test and are blocked by design by the CSP). V12 renders the new home in all seven languages.
   - Live check after the Pages build: `https://erdalbirinci.github.io/SokeriKids/` returned HTTP 200, the Pages build status was `built`, and SHA-256 hashes of 11 deployed files (`index.html`, `site.config.js`, `css/components.css`, `css/layout.css`, `js/main.js`, `sw.js`, `precache-manifest.js`, `manifest.webmanifest`, `content/i18n/ar/ui.js`, `content/i18n/tr/ui.js`, `scripts/verify.mjs`) matched the local files.
 
 ## 4. What was NOT verified
@@ -102,7 +104,7 @@ QA_CHECKLIST.md lists every manual check and what was checked in the browser tou
 
 ## 6. Decisions
 
-All decisions are in DECISIONS.md (D1-D26), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25) and the deployment settings (D26).
+All decisions are in DECISIONS.md (D1-D27), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25), the deployment settings (D26) and the home hero (D27).
 
 ## 7. Next steps
 

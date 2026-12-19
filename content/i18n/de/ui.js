@@ -69,6 +69,8 @@ export default {
   home: {
     title: 'Willkommen bei Sokeri Kids',
     intro: 'Kostenlose Ausmalbilder, Rätsel, Geschichten und Gefühlskarten für kleine Kinder mit Typ-1-Diabetes und für die Menschen, die sie begleiten.',
+    heroHi: 'Hallo!',
+    heroPrompt: 'Was möchtest du heute spielen?',
     bandTitle: 'Für wen ist es heute?',
     bandHelp: 'Wähle eine Altersgruppe. Du kannst sie jederzeit ändern.',
     forChildTitle: 'Für mein Kind',

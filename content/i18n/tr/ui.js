@@ -69,6 +69,8 @@ export default {
   home: {
     title: 'Sokeri Kids’e hoş geldiniz',
     intro: 'Tip 1 diyabeti olan küçük çocuklar ve onlara bakım verenler için ücretsiz boyama sayfaları, bulmacalar, hikâyeler ve duygu kartları.',
+    heroHi: 'Merhaba, arkadaşım!',
+    heroPrompt: 'Bugün ne oynamak istersin?',
     bandTitle: 'Bugün kimin için?',
     bandHelp: 'Bir yaş grubu seçin. Dilediğiniz zaman değiştirebilirsiniz.',
     forChildTitle: 'Çocuğum için',

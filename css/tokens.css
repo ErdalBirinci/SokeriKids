@@ -14,6 +14,9 @@
   --primary-soft: #ffe1ec;
   --primary-ink: #ffffff;
   --accent: #14647d;
+  --hero-1: #ffe3ee;
+  --hero-2: #fff4d9;
+  --hero-3: #dff2fb;
   --ok: #1f6b4f;
   --warn-bg: #fff3cd;
   --warn-ink: #5c4400;
@@ -52,6 +55,9 @@
     --primary-soft: #40243a;
     --primary-ink: #2b1420;
     --accent: #8fd8ee;
+    --hero-1: #43273d;
+    --hero-2: #3b3425;
+    --hero-3: #223743;
     --ok: #7fe0b4;
     --warn-bg: #4a3d12;
     --warn-ink: #ffe9a8;

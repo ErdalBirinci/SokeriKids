@@ -68,6 +68,8 @@ export default {
   home: {
     title: 'Tervetuloa Sokeri Kids -sivustolle',
     intro: 'Ilmaisia värityssivuja, tehtäviä, tarinoita ja tunnekortteja pienille lapsille, joilla on tyypin 1 diabetes, ja heistä huolehtiville ihmisille.',
+    heroHi: 'Hei!',
+    heroPrompt: 'Mitä haluat leikkiä tänään?',
     bandTitle: 'Kenelle tänään?',
     bandHelp: 'Valitse ikäryhmä. Voit vaihtaa sen milloin tahansa.',
     forChildTitle: 'Lapselleni',
