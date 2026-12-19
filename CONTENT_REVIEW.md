@@ -1,0 +1,108 @@
+# Content Review
+
+This file lists every health-related sentence next to the closed fact (F1-F8) it relies on, for every enabled
+language. It also contains the review checklists for a pediatric diabetes professional and for native-speaker
+reviewers.
+
+Health statements may only come from the closed list in `content/i18n/en/facts.js`. Anything that is not on the
+list must not ship. If a new health statement seems necessary, log it in DECISIONS.md as "NEEDS EXPERT REVIEW".
+
+## Closed fact list (English)
+
+| Id | Fact |
+|----|------|
+| F1 | Type 1 diabetes means the body does not make enough insulin on its own. Insulin helps the body use sugar for energy. |
+| F2 | Type 1 diabetes is not caused by anything a child did, ate or did not do. |
+| F3 | You cannot catch type 1 diabetes from someone. You cannot give it to anyone. |
+| F4 | Type 1 diabetes is nobody's fault. It is not the child's fault and not the parents' fault. |
+| F5 | A child with type 1 diabetes has a diabetes team and a care plan. Grown-ups help follow the plan. |
+| F6 | Sometimes blood sugar goes low. The body can feel wobbly, shaky, hungry, tired, grumpy or dizzy. The child tells a grown-up right away, and they follow the plan together. |
+| F7 | All feelings are normal. You can talk about every feeling. |
+| F8 | With support and planning from their team, kids with type 1 diabetes can go to school, play, do sports and spend time with friends. |
+
+## English: health sentences by key
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (body feels wobbly and shaky) |
+| storyA | versions.3-5.pages.2 | F6 (tells a grown-up right away, follows plan) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (follows plan together, rests) |
+| storyA | versions.3-5.pages.4 | F6 (body feels strong again) |
+| storyA | versions.6-8.pages.1 | F6 (shaky, tired, wobbly, grumpy) |
+| storyA | versions.6-8.pages.3 | F6 (tells a grown-up right away) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (grown-up listens, follow plan together) |
+| storyA | versions.6-8.pages.7 | F6 (tells a grown-up, follows plan) |
+| storyA | versions.9-12.pages.1 | F6 (shaky, heavy, wobbly, grumpy, tired) |
+| storyA | versions.9-12.pages.3 | F6 (tells a grown-up right away) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (follows plan together, rests) |
+| storyA | versions.9-12.pages.10 | F6 (tells a grown-up, follows plan together) |
+| storyB | versions.6-8.pages.1 | F1 (body does not make enough of a helper on its own; helper uses sugar for energy) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (same wording as above) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (feelings are normal) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (play, cuddle) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (nobody's fault) |
+| guide | 4.siblings | F2 (not caused by anything anyone did) |
+| guide | 7.team-questions | no health statement (questions to ask the team) |
+| school | teacher | no health statement (follow the written plan, contact family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+## Translated languages
+
+Each enabled language adds its own table below with the keys for that language (same keys, same facts).
+The `verify.mjs` V4 lint is a safety net and never replaces native review.
+
+(A language tables are added as each language is enabled.)
+
+## Checklist for a pediatric diabetes professional
+
+- [ ] Facts F1-F8 match current, plain-language guidance for young children and families.
+- [ ] No sentence gives treatment instructions, amounts, numbers, targets or device instructions.
+- [ ] Story A (all versions) uses only F6 and shows telling a grown-up and following the plan, with no treatment detail.
+- [ ] Story B uses only F1-F5 and F8, including the simplified wording "a special helper" for F1.
+- [ ] The Family Guide (pages 1-8) contains no medical instruction and its example sentences rely only on F1-F4 and F8.
+- [ ] School and caregiver pages: teacher note, caregiver card, sibling page, class poster, bag list are safe.
+- [ ] Feelings cards and prompts do not give health instructions.
+- [ ] Certificates reward only courage, effort, kindness, curiosity, patience and teamwork.
+- [ ] Emergency number field and caregiver card wording are appropriate for the target regions.
+- [ ] The About and Safety page is accurate about what the site is and is not.
+- [ ] After review, set `reviewedBy` in `site.config.js` and record date and reviewer.
+
+## Checklist for each native-speaker reviewer
+
+For each language, check and tick:
+
+- [ ] Translations are natural, warm and correct for children and families.
+- [ ] No gendered first-person adjectives, participles or nouns (es, fr, de, ar).
+- [ ] No pronouns or gendered articles for Wobbly/Sparky (es, fr, de, ar); character names are natural.
+- [ ] No gendered singular nouns for people; plural or person-based wording is used.
+- [ ] "Blood sugar" wording is the common everyday term a parent would recognize.
+- [ ] Diacritics and typography are correct (tr, fi, es, de, fr, ar).
+- [ ] French spacing before ? ! : ; uses narrow no-break spaces.
+- [ ] Arabic joins correctly, uses ، and ؟ and has no forced diacritics; RTL reading order is natural.
+- [ ] The `{name}` placeholder always stands alone with no attached endings or prefixes.
+- [ ] Word search words are positive, neutral and use the language's alphabet and uppercasing rules.
+- [ ] No forbidden content slipped through the lint.
+- [ ] After review, set `nativeReviewed: true` for the language in `content/languages.js`.

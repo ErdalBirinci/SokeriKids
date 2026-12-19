@@ -1,0 +1,10 @@
+/* US Letter print stylesheet. Page box 195mm x 257mm inside 10mm margins. */
+@page { size: letter portrait; margin: 10mm; }
+
+@media print {
+  #print-root .print-page { width: 195mm; height: 257mm; min-height: 0; }
+  #print-root .coloring-page svg.coloring-art { height: 204mm; }
+  #print-root .story-art svg { max-height: 120mm; }
+  #print-root .draw-box { min-height: 92mm; }
+  #print-root .puzzle-art .maze-svg, #print-root .puzzle-art .dots-svg { width: 136mm; }
+}

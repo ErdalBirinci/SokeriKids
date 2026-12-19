@@ -1,0 +1,81 @@
+# TODO
+
+Each phase exits only when `node scripts/verify.mjs` and `node tests/run.mjs` both exit 0.
+A commit is made after each green phase.
+
+## Phase 0: Setup
+- [x] Folder structure, package.json, site.config.js, .nojekyll, icons
+- [x] content/languages.js with all seven entries, only "en" enabled
+- [x] content/layout-limits.js
+- [x] scripts/serve.mjs, scripts/verify.mjs (V1-V14 as far as applicable), tests/run.mjs
+- [x] lint-terms skeleton (en + brands)
+- [x] TODO.md, DECISIONS.md, knowledge.md, README skeleton, git init
+- [x] Exit: verify + tests green on skeleton
+
+## Phase 1: Foundation
+- [x] index.html shell with exact CSP, tokens/base CSS (logical properties only)
+- [x] router, i18n engine with on-demand language loading, language switcher
+- [x] detection banner, translation-review notice, bidi helper, storage, sanitizer
+- [x] settings screen (name, band, paper, emergency number, ink saver, text size, spacing, reset)
+- [x] print engine with A4 + Letter stylesheets, accessibility baseline, dark mode
+- [x] Exit: all screens reachable in English, language infrastructure works, checks green
+
+## Phase 2: Art kit
+- [x] svg.js, child, Wobbly, Sparky, props, scenes, customizer preview
+- [x] feelings cards and certificates (English text)
+- [x] Exit: kit renders in line and color modes, tests green (V9 plus art tests cover every scene, character option, expression and prop in both modes; no browser rendering was done)
+
+## Phase 3: Coloring pages
+- [x] 8 coloring pages with detail 1 (ages 3-5) and detail 2, preview cards, print
+- [x] Exit: checks green
+
+## Phase 4: Puzzle engine
+- [x] maze, word search, matching, spot the difference, connect the dots, index
+- [x] answer keys, seeded PRNG, "New puzzle", print with / without answers
+- [x] Exit: tests green (200+ seeds per type and band)
+
+## Phase 5: English content (source of truth)
+- [x] Story A (3 versions), Story B (2 versions), family guide (8 pages)
+- [x] school and caregiver pages, About text, facts, puzzle words and situations
+- [x] CONTENT_REVIEW.md
+- [x] Exit: all checks green with English only
+
+## Phase 6: Print Pack, PWA and offline
+- [x] Print Pack builder with page count and >60 warning (puzzles include answer-key pages; 9-12 full pack = 64 pages triggers the warning)
+- [x] manifest, build-precache, service worker, update banner
+- [x] README, QA_CHECKLIST.md
+- [x] Exit: checks green
+
+## Phase 7: Interactive coloring
+- [x] fill, 24-color palette, eraser, undo/redo (50), reset
+- [x] Download PNG 2480x3508, print colored page, keyboard regions
+- [x] Exit: checks green (interaction itself needs a real browser; see QA_CHECKLIST.md)
+
+## Phase 8a: Turkish (tr)
+- [ ] Content files natively, lint-terms/tr.js, palette, names override (Titri, Pırıl)
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 8b: Spanish (es)
+- [ ] Content files natively, lint-terms/es.js, palette
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 8c: French (fr)
+- [ ] Content files natively, lint-terms/fr.js, palette, typography spacing
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 8d: German (de)
+- [ ] Content files natively, lint-terms/de.js, palette
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 8e: Finnish (fi)
+- [ ] Content files natively, lint-terms/fi.js, palette
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 8f: Arabic (ar)
+- [ ] Content files natively, lint-terms/ar.js, palette, RTL layout checks
+- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+
+## Phase 9: Final audit
+- [ ] Re-audit sections 3, 4, 5 in every enabled language
+- [ ] Run all checks, write FINAL_REPORT.md
+- [ ] Exit: definition of done satisfied, honest report

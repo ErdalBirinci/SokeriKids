@@ -1,0 +1,13 @@
+{
+  "name": "sokeri-kids",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sokeri Kids: a free, privacy-first, static site with printable and interactive materials for young children with type 1 diabetes and their families.",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "test": "node tests/run.mjs",
+    "serve": "node scripts/serve.mjs",
+    "precache": "node scripts/build-precache.mjs"
+  }
+}

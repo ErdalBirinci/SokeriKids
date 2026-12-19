@@ -1,0 +1,165 @@
+/* Shared print styles for every printable page (screen preview and print). Always light. */
+.print-page {
+  box-sizing: border-box;
+  width: 190mm;
+  min-height: 275mm;
+  padding: 0;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #222222;
+  font-family: var(--font-body);
+  font-size: calc(10.5pt * var(--text-scale, 1));
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  position: relative;
+  overflow: hidden;
+  --art-ink: #2b2b33;
+  --art-stroke-width: 2.6px;
+  --art-dot-width: 5px;
+  --art-eye-width: 7px;
+}
+.print-page h2, .print-page h3, .print-page h4 { font-family: var(--font-heading); color: #222222; margin: 0; }
+.print-page p { margin: 0; }
+.print-page ul, .print-page ol { margin: 0; padding-inline-start: 1.3em; }
+.page-title { font-size: 1.65em; line-height: 1.15; }
+.page-kicker { font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6470; }
+.lead { font-size: 1.02em; }
+
+.print-footer {
+  margin-top: auto;
+  padding-top: 2.5mm;
+  border-top: 0.3mm solid #b9b0a4;
+  font-size: 8pt;
+  color: #555555;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  justify-content: space-between;
+}
+.print-footer p { margin: 0; }
+
+/* Coloring pages */
+.coloring-page .art-frame { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.coloring-page svg.coloring-art { width: 100%; height: 224mm; display: block; }
+
+/* Feelings cards */
+.cut-note { font-size: 0.85em; color: #555555; }
+.feelings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.feeling-card { border: 0.4mm dashed #8a8490; border-radius: 4mm; padding: 3mm; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5mm; min-height: 60mm; }
+.feeling-face svg { width: 26mm; height: 26mm; display: block; }
+.feeling-word { font-weight: 700; font-size: 1.15em; }
+.feeling-prompt { font-size: 0.9em; }
+.chart-intro { font-size: 0.95em; color: #555555; }
+.feelings-chart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; flex: 1; align-content: start; }
+.chart-item { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.chart-item svg { width: 34mm; height: 34mm; display: block; }
+.chart-word { font-weight: 700; }
+
+/* Certificates */
+.certificate-page { padding: 0; }
+.cert-frame { position: absolute; inset: 0; }
+.cert-frame svg { width: 100%; height: 100%; display: block; }
+.cert-border-svg .art-shape { stroke-width: 3.2px; }
+.cert-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4mm; padding: 22mm 20mm; }
+.cert-body .sparky-svg { width: 34mm; height: auto; }
+.cert-kicker { font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; color: #6a6470; }
+.cert-title { font-size: 2em; line-height: 1.2; }
+.cert-name { display: flex; flex-direction: column; gap: 1mm; width: 100%; }
+.cert-name-line { font-size: 1.5em; font-weight: 700; min-height: 14mm; border-bottom: 0.4mm solid #6a6470; display: block; padding-bottom: 1mm; }
+.cert-label { font-size: 0.85em; color: #555555; }
+.cert-line { display: flex; align-items: flex-end; gap: 3mm; width: 80%; }
+.cert-line .write-line { flex: 1; }
+
+/* Stories */
+.story-page { gap: 2.5mm; }
+.story-cover { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1mm; }
+.story-label { font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: #6a6470; }
+.story-title { font-size: 1.9em; }
+.story-byline { font-size: 1em; }
+.story-art { display: flex; justify-content: center; }
+.story-art svg { width: 100%; height: auto; max-height: 138mm; display: block; }
+.story-text { font-size: 1.1em; line-height: 1.5; }
+.story-text.band-3-5 { font-size: 1.45em; }
+.story-text.band-6-8 { font-size: 1.18em; }
+.story-text.band-9-12 { font-size: 1.05em; }
+.story-progress { font-size: 0.8em; color: #6a6470; margin-top: auto; }
+.story-note-head { display: flex; align-items: center; gap: 4mm; }
+.story-note-head svg { width: 24mm; height: auto; }
+.story-note-list { display: flex; flex-direction: column; gap: 3mm; font-size: 1.05em; padding-inline-start: 1.2em; margin-top: 3mm; }
+
+/* Family guide */
+.guide-page { gap: 2.5mm; }
+.guide-p { font-size: 1em; }
+.guide-h { font-size: 1.1em; margin-top: 1.5mm; }
+.guide-list, .guide-examples, .school-points, .school-facts, .activity-steps, .poster-facts { display: flex; flex-direction: column; gap: 1.5mm; }
+.example-band { font-size: 0.95em; color: #6a6470; margin-top: 1mm; }
+.guide-examples li { font-style: italic; }
+.guide-note { background: #fff3e6; border-inline-start: 1.2mm solid #d99a00; border-radius: 2mm; padding: 3mm 4mm; font-size: 0.95em; }
+.guide-questions { display: flex; flex-direction: column; gap: 1mm; padding-inline-start: 1.4em; }
+.q-item { display: flex; flex-direction: column; gap: 0.5mm; font-size: 0.98em; }
+.q-space { display: block; height: 6mm; border-bottom: 0.3mm dotted #8a8490; }
+.fill-lines { display: flex; flex-direction: column; gap: 3mm; }
+.fill-line { display: flex; align-items: flex-end; gap: 3mm; flex-wrap: wrap; }
+.fill-label { font-weight: 600; }
+.write-line { flex: 1; min-width: 40mm; display: inline-block; border-bottom: 0.35mm solid #4a4550; min-height: 7mm; }
+.bag-lines .fill-line { width: 100%; }
+.bag-line .write-line { width: 100%; }
+.small-note { font-size: 0.85em; color: #555555; }
+.emergency-line { padding: 2mm 3mm; border: 0.4mm solid #4a4550; border-radius: 2mm; }
+.emergency-value { font-weight: 700; font-size: 1.15em; letter-spacing: 0.04em; min-width: 40mm; display: inline-block; border-bottom: 0.35mm solid #4a4550; padding-bottom: 0.5mm; }
+.plan-line { font-weight: 700; }
+.draw-box { flex: 1; min-height: 110mm; border: 0.4mm dashed #8a8490; border-radius: 4mm; }
+.poster-heading { font-size: 1.9em; text-align: center; }
+.poster-art { display: flex; justify-content: center; gap: 8mm; }
+.poster-art svg { width: 42mm; height: auto; }
+.poster-facts { font-size: 1.12em; gap: 2.5mm; }
+.poster-footer { text-align: center; font-weight: 700; }
+
+/* Puzzles */
+.puzzle-page { gap: 2.5mm; }
+.puzzle-art { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
+.puzzle-art .maze-svg, .puzzle-art .dots-svg { width: 150mm; height: auto; max-width: 100%; }
+.puzzle-art .diff-svg { width: 100%; height: auto; }
+.puzzle-art .ws-cell { width: 12mm; height: 12mm; font-size: 15pt; }
+.puzzle-art .ws-wrap { gap: 4mm; }
+.puzzle-art .match-pic { width: 18mm; height: 18mm; }
+.puzzle-art .match-face { width: 20mm; height: 20mm; }
+.puzzle-art .match-board { width: 100%; gap: 16mm; }
+.puzzle-art .match-item { min-height: 22mm; }
+.puzzle-art .spotdiff-wrap { width: 100%; }
+.puzzle-art .match-num { background: #f1ece4; color: #222222; }
+.puzzle-art .match-word, .puzzle-art .ws-word, .puzzle-art .pair-list li { background: #f1ece4; color: #222222; }
+.puzzle-art .answer-key { background: #f1ece4; }
+
+/* Ink saver (print) */
+@media print {
+  html, body { background: #ffffff !important; color: #222222 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; display: block !important; }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root { display: block !important; }
+  #print-root .print-page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+  #print-root .print-page:last-child { break-after: auto; page-break-after: auto; }
+  .print-page, .print-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.ink-saver .print-page { background: #ffffff !important; }
+  body.ink-saver .print-page .guide-note,
+  body.ink-saver .print-page .feeling-card,
+  body.ink-saver .print-page .answer-key,
+  body.ink-saver .print-page .ws-mark,
+  body.ink-saver .print-page .ws-word,
+  body.ink-saver .print-page .match-word,
+  body.ink-saver .print-page .match-num,
+  body.ink-saver .print-page .pair-list li { background: transparent !important; }
+  body.ink-saver .print-page .guide-note { border-color: transparent !important; }
+  body.ink-saver .print-page .art-color [data-region]:not(.dot-mark) { fill: #ffffff !important; }
+  body.ink-saver .print-page .art-shadow .art-shape { fill: #343a46 !important; }
+  body.ink-saver .print-page .cert-border-svg .art-shape { fill: #ffffff !important; }
+}

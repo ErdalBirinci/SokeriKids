@@ -1,0 +1,27 @@
+# Decisions
+
+This file records choices made where the specification leaves room, plus any deviations.
+
+## Format
+
+- `D<n>`: decision, reason, and where it applies.
+
+## Log
+
+- D1: Content modules are valid and complete from the first commit. The Phase 0 "empty modules that import cleanly" are replaced by real, structurally complete modules, because the rules forbid placeholders. Later phases deepen the English text without leaving incomplete files at any commit.
+- D2: Small helper modules are added to `js/` and are logged as a deviation from the folder list in section 13: `js/dom.js` (safe DOM helper built on createElement/textContent), `js/printables.js` (page builders shared by the views and the Print Pack), `js/pack.js` (Print Pack selection and page count logic), `js/puzzle-art.js` (SVG/HTML rendering of puzzle data), `js/palette.js` (24 color ids and hex values) and `js/views/parts.js` (shared view building blocks for cards, toolbars and headings). These keep every file under the 400-line target and avoid duplicated rendering code.
+- D3: `site.config.js` contains the deployment URL in `siteUrl`. The V7 check allows this one URL because the spec requires the printed footer and the About page to show the site address from `site.config.js`. No request is ever made to it.
+- D4: Word search levels: ages 6-8 use an 8x8 grid with 5 words (right and down only). Ages 9-12 get two puzzles: a 10x10 grid with 7 words and a 12x12 grid with 9 words (both use diagonals and reversed words). The generator supports all three configurations and tests cover them.
+- D5: Story page counts include the final "A note for grown-ups" page: Story A has 8 / 10 / 12 pages for ages 3-5 / 6-8 / 9-12. Story B has 8 pages for ages 6-8 and 10 pages for ages 9-12.
+- D6: Reading limits (section 5.9) are applied as follows: each story page text is limited to `slots.story[band] x lengthFactor`; guide pages to `slots.guidePage x lengthFactor`; feeling prompts, certificate titles, situations, school parts, home cards and facts have their own slot limits in `content/layout-limits.js`. Sentence length is checked for stories at their own band, and for all other content texts at the 9-12 band limit (the most generous), because those texts are written for grown-ups or shared reading.
+- D7: Info-only "Word search" applies to the five Latin-script languages only. Arabic has `wordsearch.enabled=false`, as required by the spec.
+- D8: The service worker precaches every file under the runtime scope (`index.html`, `manifest.webmanifest`, `site.config.js`, `css/`, `js/`, `content/`, `icons/`), including content folders of languages that exist on disk.
+- D9: A minimal DOM stub in `scripts/lib/dom-stub.mjs` is used by `verify.mjs` (V9, V12) and by unit tests, because no browser and no npm packages are available. It is a test tool only and is never shipped to the browser.
+- D10: The About page text is stored under `ui.about` because the content folder list in section 5.3 has no `about.js`.
+- D11: Character names: Turkish overrides Wobbly and Sparky to "Titri" and "Pırıl". All other languages keep "Wobbly" and "Sparky". Overrides are set in `names` inside `content/i18n/<code>/ui.js`.
+- D12: Punctuation in French uses narrow no-break spaces before `? ! : ;` as required by French typography. The V6 sentence splitter recognizes these as part of the same sentence.
+- D13: Check V4 allows the insulin word only in `facts.js`. Story B and the school pages must express fact F1, so outside `facts.js` they use the child-friendly wording "a special helper" ("the body does not make enough of a special helper on its own; that helper helps the body use sugar for energy"). The guide avoids the word in the same way. This keeps the meaning of F1 and satisfies V4 everywhere.
+- D14: The Print Pack prints every puzzle twice: once without answers and once as an answer-key page for grown-ups. This doubles the puzzle page count for the pack only (single-puzzle printing from the Puzzles screen keeps its "with / without answers" buttons). With this choice a full ages 9-12 pack has 64 pages, so the required warning above 60 pages can actually appear. Ages 6-8 full pack: 58 pages. Ages 9-12 without word search (Arabic): 60 pages, so no warning.
+- D15: Check V14 is implemented as follows: outside the model and settings-form files (`js/bidi.js`, `js/sanitize.js`, `js/settings.js`, `js/views/settings.js`), any use of `childName` must be on a line that calls `appendName`, `appendSvgName` or `bylineNode`. Template literals, string concatenation, direct `textContent` writes and `{name}` replacements with the child's name are rejected. The `{name}` placeholder may only be handled in `js/printables.js` (`bylineNode`) and `js/i18n.js` (generic `t()`), and the value passed to `bylineNode` is inserted as a `<bdi>` element. Generic identifiers named `name` (for example a prop name or content file name) are not treated as the child's name.
+- D16: V12 (route rendering) builds the static shell from `index.html` inside the DOM stub (`skip-link`, `site-header`, `site-nav`, `main`, `site-footer`, `print-root`, `print-paper` link) before starting the app, because the stub does not parse HTML files. `index.html` itself is checked by V7 and V8.
+- D17: V9 and the unit tests for art and printing use `scripts/lib/dom-stub.mjs`, a minimal DOM implementation for Node. It is a test tool only and is never shipped. No real browser or print rendering was available while building, so visual and print results are listed as manual checks in QA_CHECKLIST.md.

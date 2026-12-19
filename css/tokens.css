@@ -1,0 +1,88 @@
+/* Design tokens. Retheme the whole site in this one file. */
+:root {
+  color-scheme: light dark;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-heading: "Trebuchet MS", "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #fff8f0;
+  --bg-soft: #ffeede;
+  --surface: #ffffff;
+  --surface-2: #fdf1e3;
+  --ink: #2b2b33;
+  --ink-soft: #55525f;
+  --line: #e4d5c3;
+  --primary: #b3165a;
+  --primary-soft: #ffe1ec;
+  --primary-ink: #ffffff;
+  --accent: #14647d;
+  --ok: #1f6b4f;
+  --warn-bg: #fff3cd;
+  --warn-ink: #5c4400;
+  --focus: #1b5fd6;
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 28px;
+  --shadow: 0 6px 18px rgba(43, 43, 51, 0.09);
+  --touch: 48px;
+  --measure: 70ch;
+  --text-scale: 1;
+  --art-ink: #2b2b33;
+  --art-stroke-width: 2.6px;
+  --art-dot-width: 5px;
+  --art-eye-width: 7px;
+  --pv-scale: 0.42;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a22;
+    --bg-soft: #262331;
+    --surface: #282531;
+    --surface-2: #322e3e;
+    --ink: #f5f1ea;
+    --ink-soft: #cdc6da;
+    --line: #4a4560;
+    --primary: #ff9cc2;
+    --primary-soft: #40243a;
+    --primary-ink: #2b1420;
+    --accent: #8fd8ee;
+    --ok: #7fe0b4;
+    --warn-bg: #4a3d12;
+    --warn-ink: #ffe9a8;
+    --focus: #ffd166;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --art-ink: #2b2b33;
+  }
+}
+
+/* System font stacks per language. No downloaded fonts. */
+html:lang(ar) {
+  --font-body: "Segoe UI", Tahoma, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+  --font-heading: "Segoe UI", Tahoma, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+}
+html:lang(tr) {
+  --font-body: "Segoe UI", "Noto Sans", Tahoma, Arial, sans-serif;
+  --font-heading: "Segoe UI", "Noto Sans", Tahoma, Arial, sans-serif;
+}
+html:lang(fi) {
+  --font-body: "Segoe UI", "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+  --font-heading: "Segoe UI", "Noto Sans", Arial, sans-serif;
+}
+html:lang(es) {
+  --font-body: "Segoe UI", "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+  --font-heading: "Segoe UI", "Noto Sans", Arial, sans-serif;
+}
+html:lang(de) {
+  --font-body: "Segoe UI", "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+  --font-heading: "Segoe UI", "Noto Sans", Arial, sans-serif;
+}
+html:lang(fr) {
+  --font-body: "Segoe UI", "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+  --font-heading: "Segoe UI", "Noto Sans", Arial, sans-serif;
+}

@@ -1,0 +1,6 @@
+/* A4 print stylesheet. Page box 190mm x 275mm inside 10mm margins. */
+@page { size: A4 portrait; margin: 10mm; }
+
+@media print {
+  #print-root .print-page { width: 190mm; height: 275mm; min-height: 0; }
+}
