@@ -1,9 +1,6 @@
-// Modern flat illustrations for the home screen. No text, no style attributes.
+// Modern flat icons and doodles for the home screen. No text, no style attributes.
 // Every filled shape carries a unique data-region so V9/V12 SVG checks pass.
 import { svgEl, starPath, translate } from './svg.js';
-import { buildChild } from './child.js';
-import { buildWobbly } from './wobbly.js';
-import { buildSparky } from './sparky.js';
 
 const INK = '#2b2b33';
 
@@ -13,7 +10,6 @@ function sparkPath(cx, cy, r) {
     + ' Q ' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy
     + ' Q ' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + ' Z';
 }
-const f1 = (v) => Math.round(v * 10) / 10;
 
 // Small 64x64 picture icons for play buttons, cards and the privacy note.
 export function homeIcon(name, options = {}) {
@@ -138,114 +134,3 @@ export function homeDoodle(name, options = {}) {
   } else throw new Error('Unknown home doodle: ' + name);
   return svgEl('svg', { viewBox: '0 0 48 48', class: 'home-doodle' + (className ? ' ' + className : ''), 'aria-hidden': 'true' }, [shape]);
 }
-
-// Large colorful hero illustration (480x400 viewBox): park scene with the child's own character,
-// Wobbly, Sparky, balloons, rainbow, hills and flowers.
-export function homeHeroArt(options = {}) {
-  const { character = {}, expression = 'happy', idPrefix = 'home-hero', label = 'Sokeri Kids', className = '' } = options;
-  let n = 0;
-  const gid = (name) => idPrefix + '-' + name;
-  const K = (tag, fill, attrs = {}) => {
-    const a = { ...attrs };
-    const cls = a.class ? 'hs ' + a.class : 'hs';
-    a.fill = fill;
-    a['data-region'] = idPrefix + '-r' + (++n);
-    a.class = cls;
-    return svgEl(tag, a);
-  };
-  const S = (tag, attrs = {}) => svgEl(tag, { fill: 'none', stroke: '#ffffff', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs });
-  const parts = [];
-
-  const defs = svgEl('defs', {}, [
-    svgEl('linearGradient', { id: gid('sky'), x1: '0', y1: '0', x2: '0', y2: '1' }, [
-      svgEl('stop', { offset: '0', 'stop-color': '#a9e1ff' }),
-      svgEl('stop', { offset: '0.62', 'stop-color': '#dff6ff' }),
-      svgEl('stop', { offset: '1', 'stop-color': '#f4fbf1' })
-    ]),
-    svgEl('linearGradient', { id: gid('hill-back'), x1: '0', y1: '0', x2: '0', y2: '1' }, [
-      svgEl('stop', { offset: '0', 'stop-color': '#b9efc4' }),
-      svgEl('stop', { offset: '1', 'stop-color': '#93e0a6' })
-    ]),
-    svgEl('linearGradient', { id: gid('hill-front'), x1: '0', y1: '0', x2: '0', y2: '1' }, [
-      svgEl('stop', { offset: '0', 'stop-color': '#86dc98' }),
-      svgEl('stop', { offset: '1', 'stop-color': '#5cc777' })
-    ])
-  ]);
-
-  // Sky, sun and rainbow
-  parts.push(K('rect', 'url(#' + gid('sky') + ')', { x: 0, y: 0, width: 480, height: 400 }));
-  parts.push(K('circle', '#fff3b0', { cx: 66, cy: 64, r: 56, opacity: '0.45' }));
-  for (let i = 0; i < 8; i++) {
-    const a = (Math.PI * 2 * i) / 8 + Math.PI / 8;
-    parts.push(S('line', { x1: f1(66 + Math.cos(a) * 41), y1: f1(64 + Math.sin(a) * 41), x2: f1(66 + Math.cos(a) * 55), y2: f1(64 + Math.sin(a) * 55), stroke: '#ffbe3d', 'stroke-width': 7 }));
-  }
-  parts.push(K('circle', '#ffd34d', { cx: 66, cy: 64, r: 29 }));
-  parts.push(S('path', { d: 'M 50 54 A 20 20 0 0 1 68 45', stroke: '#fff4c2', 'stroke-width': 6 }));
-  ['#ffb3d1', '#ffe08a', '#a7e8c0', '#9fd8ff'].forEach((col, i) => {
-    const r = 200 - i * 16;
-    parts.push(S('path', { d: 'M ' + (300 - r) + ' 345 A ' + r + ' ' + r + ' 0 0 1 ' + (300 + r) + ' 345', stroke: col, 'stroke-width': 15, opacity: '0.6' }));
-  });
-
-  // Clouds
-  const cloud = (cx, cy, s) => {
-    parts.push(K('circle', '#ffffff', { cx: f1(cx - 22 * s), cy: f1(cy + 4 * s), r: f1(16 * s) }));
-    parts.push(K('circle', '#ffffff', { cx, cy: f1(cy - 8 * s), r: f1(21 * s) }));
-    parts.push(K('circle', '#ffffff', { cx: f1(cx + 24 * s), cy: f1(cy + 3 * s), r: f1(17 * s) }));
-    parts.push(K('rect', '#ffffff', { x: f1(cx - 38 * s), y: f1(cy + 2 * s), width: f1(78 * s), height: f1(18 * s), rx: f1(9 * s) }));
-  };
-  cloud(232, 54, 1);
-  cloud(420, 100, 0.7);
-  parts.push(S('path', { d: 'M 136 86 q 7 -8 14 0 q 7 -8 14 0', stroke: '#5d7ba6', 'stroke-width': 3.5 }));
-  parts.push(S('path', { d: 'M 172 68 q 5 -6 10 0 q 5 -6 10 0', stroke: '#5d7ba6', 'stroke-width': 3 }));
-  // Hills, tree and soft shadows
-  parts.push(K('path', 'url(#' + gid('hill-back') + ')', { d: 'M 0 318 C 70 286 140 286 210 312 C 280 338 360 306 480 290 L 480 400 L 0 400 Z' }));
-  parts.push(K('rect', '#a36b3f', { x: 42, y: 292, width: 16, height: 58, rx: 8 }));
-  parts.push(K('circle', '#4cc38a', { cx: 50, cy: 280, r: 31 }));
-  parts.push(K('circle', '#3eb37b', { cx: 26, cy: 300, r: 19 }));
-  parts.push(K('circle', '#5fd39b', { cx: 76, cy: 298, r: 20 }));
-  parts.push(K('circle', '#7be2b0', { cx: 40, cy: 268, r: 11, opacity: '0.8' }));
-  parts.push(K('path', 'url(#' + gid('hill-front') + ')', { d: 'M 0 352 C 80 326 168 336 240 358 C 320 382 400 348 480 342 L 480 400 L 0 400 Z' }));
-  parts.push(K('ellipse', '#3c9a57', { cx: 208, cy: 358, rx: 56, ry: 10, opacity: '0.28' }));
-  parts.push(K('ellipse', '#3c9a57', { cx: 398, cy: 342, rx: 40, ry: 8, opacity: '0.22' }));
-
-  // Flowers, grass and sky sparkles
-  const flower = (x, y, petal, s) => {
-    for (let i = 0; i < 5; i++) {
-      const a = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-      parts.push(K('circle', petal, { cx: f1(x + Math.cos(a) * 6 * s), cy: f1(y + Math.sin(a) * 6 * s), r: f1(4.2 * s) }));
-    }
-    parts.push(K('circle', '#ffd34d', { cx: x, cy: y, r: f1(3.4 * s) }));
-  };
-  flower(120, 380, '#ffffff', 1);
-  flower(296, 388, '#ffd0e4', 0.9);
-  flower(440, 376, '#ffffff', 1);
-  parts.push(S('path', { d: 'M 156 384 q 4 -10 9 -13', stroke: '#3fae62', 'stroke-width': 4 }));
-  parts.push(S('path', { d: 'M 342 382 q 5 -9 10 -11', stroke: '#3fae62', 'stroke-width': 4 }));
-  parts.push(K('path', sparkPath(250, 132, 8), '#fff3b0'));
-  parts.push(K('path', sparkPath(128, 104, 5.5), '#ffffff', { opacity: '0.9' }));
-  parts.push(K('circle', '#ffd0e4', { cx: 448, cy: 196, r: 4 }));
-  parts.push(K('circle', '#fff3b0', { cx: 176, cy: 150, r: 3.5 }));
-
-  // Balloons
-  const balloon = (cx, cy, color, s) => {
-    parts.push(S('path', { d: 'M ' + cx + ' ' + f1(cy + 32 * s) + ' q ' + f1(10 * s) + ' ' + f1(14 * s) + ' 0 ' + f1(26 * s), stroke: '#7a8aa8', 'stroke-width': 2.4 }));
-    parts.push(K('ellipse', color, { cx, cy, rx: f1(21 * s), ry: f1(26 * s) }));
-    parts.push(K('polygon', color, { points: cx + ',' + f1(cy + 24 * s) + ' ' + f1(cx - 5 * s) + ',' + f1(cy + 33 * s) + ' ' + f1(cx + 5 * s) + ',' + f1(cy + 33 * s) }));
-    parts.push(S('path', { d: 'M ' + f1(cx - 10 * s) + ' ' + f1(cy - 7 * s) + ' q 2 -9 9 -12', stroke: '#ffffff', 'stroke-width': f1(4 * s), opacity: '0.7' }));
-  };
-  balloon(270, 96, '#ff8fbd', 0.56);
-  balloon(294, 78, '#ffd34d', 0.44);
-
-  // Friends and the child's own character
-  parts.push(buildWobbly({ expression: 'happy', mode: 'color', detail: 2, idPrefix: gid('wob'), x: 398 - 110 * 0.76, y: 214 - 98 * 0.76, scale: 0.76 }));
-  parts.push(buildSparky({ mode: 'color', detail: 2, idPrefix: gid('sparky'), x: 88 - 80 * 0.44, y: 166 - 86 * 0.44, scale: 0.44 }));
-  parts.push(buildChild({ ...character, mode: 'color', detail: 2, expression, idPrefix: gid('kid'), x: 208 - 100 * 0.92, y: 358 - 296 * 0.92, scale: 0.92 }));
-
-  return svgEl('svg', {
-    viewBox: '0 0 480 400',
-    class: 'art art-color hero-illustration' + (className ? ' ' + className : ''),
-    role: 'img',
-    'aria-label': label
-  }, [defs, ...parts]);
-}
-

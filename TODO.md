@@ -92,4 +92,5 @@ A commit is made after each green phase.
 - [x] Live-site mobile check in Chrome with phone profiles and touch events (360/390/320 px), plus Arabic RTL at 360 px: no horizontal overflow, play buttons tap and navigate, skip link raised to 48 px (D28)
 - [x] Live-site check in real Firefox 162.0.1 (headless WebDriver BiDi) at 390 px and 1280 px: no horizontal overflow, play buttons fit and navigate, no console errors
 - [x] Modern home visual refresh (D29): new flat hero illustration (`js/art/homeart.js`), sticker-style play buttons, icon cards, dotted pastel hero; no external assets, no new text keys; checked in light/dark, 375/320 px, Arabic RTL and all seven languages
+- [x] Cartoon hero redesign (D30): redrew the home hero as a cute chibi/cartoon scene (`js/art/heroscene.js`) with big glossy eyes, waving pose, balloons, round Wobbly and Sparky; icons and doodles stay in `js/art/homeart.js`; checked in light/dark, 375/320 px, Arabic RTL, all seven languages and four character setups
 - [ ] Physical print, real phones, Safari/iOS Safari, Firefox for Android/iOS, screen reader and full keyboard pass (manual QA_CHECKLIST.md)

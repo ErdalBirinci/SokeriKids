@@ -41,6 +41,10 @@ touch screens, screen readers, a full keyboard pass and native/expert review rem
 - [x] Home visual refresh (D29): screenshots in English light and dark, 375 px and 320 px mobile, and Arabic RTL on desktop;
       no horizontal overflow in any of the seven languages, no clipped hero title or play-button label, three play buttons open
       the right pages; empty console; V12 passes with the new SVG art (unique `data-region` on every filled shape).
+- [x] Cartoon hero redesign (D30): chibi kid with a waving pose, glossy Wobbly and Sparky in `js/art/heroscene.js`; seen
+      zoomed and normal in light and dark with braids+glasses+sensor+pump, default short hair, headscarf and curly hair;
+      375/320 px and Arabic RTL; all seven languages show no overflow or clipped labels; three play buttons open the right
+      pages; empty console.
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
 - [x] Live site in Chrome 159 headless with mobile device emulation, touch events and mobile user agents: Android
       profile 360x800@3x, iPhone-user-agent profile 390x844@3x and small profile 320x568@2x. No horizontal overflow

@@ -106,7 +106,7 @@ export function listFiles(dir, base = dir, exts = null) {
   return out.sort();
 }
 
-export function walkProject(dir, visit, skip = new Set(['.git', 'node_modules', '.freebuff'])) {
+export function walkProject(dir, visit, skip = new Set(['.git', 'node_modules', '.freebuff', '.cloud-attachments'])) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (skip.has(entry.name)) continue;
     const full = path.join(dir, entry.name);

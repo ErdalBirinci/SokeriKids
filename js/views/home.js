@@ -3,7 +3,8 @@ import { h } from '../dom.js';
 import { bandPicker, btn, card, grid, previewBox } from './parts.js';
 import { coloringPage, feelingsPages, certificatePage, puzzlePagesFor } from '../printables.js';
 import { generateMazeFor } from '../puzzles/index.js';
-import { homeHeroArt, homeIcon, homeDoodle } from '../art/homeart.js';
+import { homeIcon, homeDoodle } from '../art/homeart.js';
+import { homeHeroArt } from '../art/heroscene.js';
 
 function playButton(ctx, route, label, iconName, accent, idPrefix) {
   return h('button', {
