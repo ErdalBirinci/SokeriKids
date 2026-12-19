@@ -1,6 +1,6 @@
 # Final Report - Sokeri Kids
 
-Date: December 19, 2026. Spec: v2 global edition. Repository: git repository with remote origin `ErdalBirinci/SokeriKids` on GitHub, 11 commits, published at https://erdalbirinci.github.io/SokeriKids/.
+Date: December 19, 2026. Spec: v2 global edition. Repository: git repository with remote origin `ErdalBirinci/SokeriKids` on GitHub, 12 commits, published at https://erdalbirinci.github.io/SokeriKids/.
 
 ## 1. What was built
 
@@ -77,6 +77,7 @@ Last run on the final worktree:
   - Skip link: focusing it moved it on screen (top 12 px). A full keyboard Tab pass could not be completed because the browser automation tool for key presses became unavailable; the `:focus-visible` rule is present in `css/base.css` but its outline was not seen under real Tab presses.
   - Print pagination in headless Chrome (separate temporary profile in the system temp folder, `Page.printToPDF` with `printBackground` and `preferCSSPageSize`): the PDF page count matched the expected count exactly in all seven scenarios: Print Pack English 6-8 on A4 = 58; Print Pack English 3-5 on A4 = 46; Print Pack Arabic 9-12 on A4 = 60; Print Pack English 9-12 on Letter = 64; coloring pages on A4 = 8; family guide on A4 = 8; both stories (English 6-8) on A4 = 18. The active stylesheet was `css/print-a4.css` for A4 and `css/print-letter.css` for Letter. No extra blank pages appeared. Temporary files were deleted.
   - Deployment: the repository `ErdalBirinci/SokeriKids` was created on GitHub (public, branch `master`), pushed, and GitHub Pages was enabled from the root folder.
+  - Live check after the Pages build: `https://erdalbirinci.github.io/SokeriKids/` returned HTTP 200, the Pages build status was `built`, and SHA-256 hashes of 11 deployed files (`index.html`, `site.config.js`, `css/components.css`, `css/layout.css`, `js/main.js`, `sw.js`, `precache-manifest.js`, `manifest.webmanifest`, `content/i18n/ar/ui.js`, `content/i18n/tr/ui.js`, `scripts/verify.mjs`) matched the local files.
 
 ## 4. What was NOT verified
 
