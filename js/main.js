@@ -241,7 +241,18 @@ export async function startApp() {
     try {
       const nav = globalThis.navigator;
       if (!nav || !nav.serviceWorker || typeof nav.serviceWorker.register !== 'function') return;
-      nav.serviceWorker.register('./sw.js').then((reg) => {
+      const hadController = !!nav.serviceWorker.controller;
+      nav.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        const checkForUpdate = () => {
+          if (reg && typeof reg.update === 'function') {
+            try { const p = reg.update(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) { /* ignore */ }
+          }
+        };
+        if (typeof doc.addEventListener === 'function') {
+          doc.addEventListener('visibilitychange', () => {
+            if (doc.visibilityState === 'visible') checkForUpdate();
+          });
+        }
         const showUpdate = (worker) => {
           if (!worker || doc.getElementById('update-btn')) return;
           doc.body.appendChild(h('button', {
@@ -262,7 +273,7 @@ export async function startApp() {
         let reloaded = false;
         if (typeof nav.serviceWorker.addEventListener === 'function') {
           nav.serviceWorker.addEventListener('controllerchange', () => {
-            if (reloaded) return;
+            if (!hadController || reloaded) return;
             reloaded = true;
             if (win.location && typeof win.location.reload === 'function') win.location.reload();
           });

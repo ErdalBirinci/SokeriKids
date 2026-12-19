@@ -45,6 +45,9 @@ touch screens, screen readers, a full keyboard pass and native/expert review rem
       zoomed and normal in light and dark with braids+glasses+sensor+pump, default short hair, headscarf and curly hair;
       375/320 px and Arabic RTL; all seven languages show no overflow or clipped labels; three play buttons open the right
       pages; empty console.
+- [x] Automatic updates (D31): a tab controlled by the old cache reloaded by itself into the new worker and cache without
+      clicking the update banner; a changed precache version plus `reg.update()` made the page reload by itself into the
+      new cache; fresh private window on the live site showed the new hero.
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
 - [x] Live site in Chrome 159 headless with mobile device emulation, touch events and mobile user agents: Android
       profile 360x800@3x, iPhone-user-agent profile 390x844@3x and small profile 320x568@2x. No horizontal overflow

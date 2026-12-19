@@ -7,7 +7,9 @@ const PRECACHE_FILES = self.__PRECACHE_FILES || [];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_FILES.map((file) => './' + file)))
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_FILES.map((file) => './' + file)))
+      .then(() => self.skipWaiting())
   );
 });
 
