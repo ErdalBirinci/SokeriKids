@@ -75,7 +75,7 @@
 .preview-page .print-page { transform: scale(var(--pv-scale)); transform-origin: top left; }
 /* rtl-ok: transform-origin has no logical keyword; anchor the scaled page to the inline start */
 [dir="rtl"] .preview-page .print-page { transform-origin: top right; }
-.preview-puzzle { padding: var(--space-3); overflow-x: auto; }
+.preview-puzzle { padding: var(--space-3); container-type: inline-size; }
 .preview-story { max-width: 380px; width: 100%; margin-inline: auto; padding: var(--space-3); }
 .preview-small { width: 100%; max-width: 212px; height: 208px; margin-inline: auto; padding: 10px; }
 .preview-small .print-page { transform: scale(0.25); transform-origin: top left; }
@@ -250,6 +250,16 @@
 .ws-size-12 { grid-template-columns: repeat(12, 1fr); }
 .ws-cell { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--surface); font-weight: 700; font-size: 0.95rem; }
 .ws-mark { background: #ffe08a; color: #222222; }
+/* Screen previews scale the grid to the box width so no cell is cut off or scrolls sideways. */
+.preview-puzzle .ws-wrap { width: 100%; }
+.preview-puzzle .ws-grid { width: 100%; }
+.preview-puzzle .ws-size-8 { max-width: 262px; }
+.preview-puzzle .ws-size-10 { max-width: 326px; }
+.preview-puzzle .ws-size-12 { max-width: 390px; }
+.preview-puzzle .ws-cell { width: auto; height: auto; min-width: 0; aspect-ratio: 1 / 1; font-size: 0.95rem; }
+.preview-puzzle .ws-size-8 .ws-cell { font-size: clamp(0.6rem, 6cqw, 0.95rem); }
+.preview-puzzle .ws-size-10 .ws-cell { font-size: clamp(0.6rem, 4.8cqw, 0.95rem); }
+.preview-puzzle .ws-size-12 .ws-cell { font-size: clamp(0.6rem, 4cqw, 0.95rem); }
 .ws-words { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
 .ws-word { padding: 2px 10px; background: var(--surface-2); color: var(--ink); border-radius: 999px; font-weight: 700; letter-spacing: 0.06em; }
 .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
