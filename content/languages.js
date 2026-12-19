@@ -78,7 +78,7 @@ export default [
     nativeName: 'Français',
     dir: 'ltr',
     locale: 'fr',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.3,

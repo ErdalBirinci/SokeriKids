@@ -191,6 +191,65 @@ Gendered-form and wording decisions (es):
 - Facts F1 outside `facts.js` use "ayuda especial" (special helper) as decided in D13; "insulina" only in `facts.js`.
 - Everyday term: "el azucar en la sangre". Byline: "Lo cuenta: {name}" (name stands alone).
 
+### Français (fr) - health sentences by key
+
+Native review: not yet done (`nativeReviewed: false`). Character names: Wobbly and Sparky (no pronouns or gendered articles).
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (corps tout mou et tremblant) |
+| storyA | versions.3-5.pages.2 | F6 (previent l'adulte, suit le plan) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (plan suivi ensemble, pause au calme) |
+| storyA | versions.6-8.pages.1 | F6 (mains tremblantes, jambes lourdes, corps tout mou, mauvaise humeur) |
+| storyA | versions.6-8.pages.3 | F6 (previent tout de suite un adulte) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (l'adulte ecoute, plan suivi ensemble) |
+| storyA | versions.6-8.pages.7 | F6 (previent un adulte, suit le plan) |
+| storyA | versions.9-12.pages.1 | F6 (mains tremblantes, jambes lourdes, corps tout mou, mauvaise humeur, fatigue) |
+| storyA | versions.9-12.pages.3 | F6 (previent tout de suite un adulte) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (plan suivi ensemble, repos) |
+| storyA | versions.9-12.pages.10 | F6 (previent un adulte, suit le plan ensemble) |
+| storyB | versions.6-8.pages.1 | F1 (aide speciale; sucre pour l'energie) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (meme formulation) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (les emotions sont normales) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (jouer, calins) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (la faute de personne) |
+| guide | 4.siblings | F2 (cause par rien de ce que fait ou a fait quiconque) |
+| guide | 7.team-questions | no health statement (questions to the team) |
+| school | teacher | no health statement (written plan, family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+Gendered-form and wording decisions (fr):
+- Feeling words and face labels are nouns (Joie, Fierte, Courage, Calme, Enthousiasme, Timidite, Inquietude, Peur, Colere, Tristesse, Fatigue, Frustration).
+- No first-person gendered participle or adjective: certificates use "J'ai montre du courage", "J'ai fait preuve de patience"; the story uses "J'ai ressenti de la fierte", "J'ai pris un moment de repos", "mon corps a retrouve sa force", never "je suis content(e)" or "je me suis repose(e)".
+- Wobbly and Sparky never take a pronoun or a gendered article and are never described with a predicate adjective: "Wobbly a une forme douce et ronde", "Wobbly m'a dit bonjour", "Sparky a une forme de petite etoile", "Sparky m'a demande"; all verbs with Wobbly/Sparky use avoir (no participle agreement).
+- People: "les adultes", "un adulte", "une personne adulte", "l'enfant", "les parents", "les freres et soeurs", "les amis et amies", "l'equipe pedagogique", "les grands-parents et les proches". The "you are not alone" opening is rephrased as "d'autres familles vivent la meme chose".
+- Facts F1 outside `facts.js` use "aide speciale" (special helper) per D13; "insuline" only in `facts.js`.
+- Everyday term: "le sucre dans le sang". Byline: "Raconté par : {name}" (name stands alone).
+- Typography: narrow no-break spaces (U+202F) before ? ! : ; in every French string.
+
 ## Checklist for a pediatric diabetes professional
 
 - [ ] Facts F1-F8 match current, plain-language guidance for young children and families.
