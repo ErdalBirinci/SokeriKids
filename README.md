@@ -82,6 +82,9 @@ Unit tests (`tests/run.mjs`) cover the sanitizer, storage fallback, settings mig
 
 ## Deploy to GitHub Pages (step by step)
 
+Status: published at `https://erdalbirinci.github.io/SokeriKids/` from `ErdalBirinci/SokeriKids` (branch `master`, folder `/`).
+The steps below describe how it was set up and how to repeat it for another repository.
+
 1. Create a repository (for example `SokeriKids`) and push this folder to its default branch.
 2. Make sure `.nojekyll` is committed (it is in this folder; it stops GitHub Pages from running Jekyll).
 3. In the repository, open Settings > Pages.

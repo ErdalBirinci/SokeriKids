@@ -1,6 +1,6 @@
 # Final Report - Sokeri Kids
 
-Date: December 19, 2026. Spec: v2 global edition. Repository: local git repository, 10 commits, no remote and no push.
+Date: December 19, 2026. Spec: v2 global edition. Repository: git repository with remote origin `ErdalBirinci/SokeriKids` on GitHub, 11 commits, published at https://erdalbirinci.github.io/SokeriKids/.
 
 ## 1. What was built
 
@@ -18,7 +18,7 @@ Included:
 - PWA: manifest, SVG icons, generated precache list, service worker, update banner, offline use after the first visit.
 - About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, licenses, language review status.
 - Accessibility baseline: skip link, landmarks, logical headings, visible focus, 48 px touch targets, reduced motion, dark mode, logical CSS for RTL, bidirectional text helpers for names.
-- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D24), TODO.md, QA_CHECKLIST.md, this report.
+- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D26), TODO.md, QA_CHECKLIST.md, this report.
 
 ## 2. Languages
 
@@ -51,7 +51,7 @@ Last run on the final worktree:
   - V8 HTML lang, viewport, title, landmarks, accessible names.
   - V9 SVG generators produce well-formed output, line-mode regions and labels (in the DOM stub).
   - V10 precache list matches the real files, manifest and icons exist, `sw.js` parses.
-  - V11 repository size and binary check (158 tracked files, 736.5 KB), JS line-count limits (warn above 400 lines, fail above 600).
+  - V11 repository size and binary check (158 tracked files, 758.4 KB), JS line-count limits (warn above 400 lines, fail above 600).
   - V12 every route, item, band, coloring page and story renders for every enabled language, with the right `lang` and `dir` (including `ar` with `dir="rtl"`), in the DOM stub.
   - V13 logical CSS properties only.
   - V14 the child's name is inserted only through the bidi helper.
@@ -67,35 +67,48 @@ Last run on the final worktree:
   - One real bug found and fixed (D24): in RTL the scaled print-page previews in cards were anchored to the left and looked blank on home, coloring, feelings, certificates, family guide and school. `[dir="rtl"]` overrides in `css/components.css` anchor them to the right; after the fix all previews on those pages overlap their preview boxes in Arabic and are visible in screenshots.
   - Quick pass over tr, es, fr, de and fi (home, puzzles, family, pack, online coloring): no view error, no horizontal overflow, no bad text.
   - Print calls were checked with `window.print` replaced by a counter, so the real print dialog was not opened.
+- Follow-up checks (2026-12-19, same day, same local server and browser unless noted):
+  - Mobile widths 375 px and 320 px: every route checked for page-level horizontal overflow and touch targets. Three real responsive bugs were found and fixed (D25): the language dropdown hung off the left edge when opened at 375 px (menu now 16-216 px in English and 144-344 px in Arabic), the stories and settings cards overflowed a 320 px screen (now 305 px scroll width equals client width on every route), and print previews were cropped too much on narrow screens (page previews now fit inside their boxes). The standalone footer link now has a 48 px tap height.
+  - Light and dark themes: contrast ratio check on home, puzzles, family guide, pack, settings and about found no text below 4.5:1 (3:1 for large text) in either theme. The light home page was also inspected as a screenshot.
+  - PNG download: clicking Download PNG on coloring page 4 produced an `image/png` blob of 263,783 bytes with natural size 2480x3508 and the file name `sokeri-kids-coloring-4.png`. The blob was captured in the page; no file was saved to disk. The print copy of the colored page kept the 2 filled regions.
+  - Character customizer: all 8 controls (6 skin tones, 7 hair styles, 6 hair colors, 8 clothing colors, glasses, sensor, pump, 8 faces) changed the preview, stored the new values, and the values were still there after a page reload.
+  - Emergency number: typing `112 / 555-0100+++` stored `112 555-0100+++` (slash and extra text removed, 15 characters), and the number appeared only on the caregiver card, not on the other school pages.
+  - Offline/PWA: service worker activated and controlled the page; the cache held 115 files (the full precache list). The local server was then stopped (curl exit 7). A reload of the page still worked, the family guide rendered, and switching to Arabic and back loaded the Arabic content from the cache. The server was restarted afterwards (HTTP 200).
+  - Skip link: focusing it moved it on screen (top 12 px). A full keyboard Tab pass could not be completed because the browser automation tool for key presses became unavailable; the `:focus-visible` rule is present in `css/base.css` but its outline was not seen under real Tab presses.
+  - Print pagination in headless Chrome (separate temporary profile in the system temp folder, `Page.printToPDF` with `printBackground` and `preferCSSPageSize`): the PDF page count matched the expected count exactly in all seven scenarios: Print Pack English 6-8 on A4 = 58; Print Pack English 3-5 on A4 = 46; Print Pack Arabic 9-12 on A4 = 60; Print Pack English 9-12 on Letter = 64; coloring pages on A4 = 8; family guide on A4 = 8; both stories (English 6-8) on A4 = 18. The active stylesheet was `css/print-a4.css` for A4 and `css/print-letter.css` for Letter. No extra blank pages appeared. Temporary files were deleted.
+  - Deployment: the repository `ErdalBirinci/SokeriKids` was created on GitHub (public, branch `master`), pushed, and GitHub Pages was enabled from the root folder.
 
 ## 4. What was NOT verified
 
-- **No real browser rendering of print, and no print preview.** No page was printed or previewed. A4/Letter stylesheets, page breaks, ink saver on paper, exact page counts on paper, printed stroke width, iOS Safari printing and the claim that text stays inside its boxes (especially for the longest languages, German and French, at extra large text size) were not checked. The 2026-12-19 browser tour used one desktop viewport in the packaged Chromium only; mobile widths and Firefox/Safari were not tested.
-- **No offline/PWA test in a browser.** Service worker registration, offline reload, install prompt and the update banner were not observed. V10 only checks files and precache list consistency.
-- **RTL was checked on screen for Arabic, not on paper.** After D24 the Arabic layout was inspected on a desktop viewport (screenshots of home, puzzles, story reader, family guide, pack, settings, online coloring); printed Arabic pages and phone widths were not seen.
-- **Not tried in the browser:** PNG download of colored art, the character customizer options, the emergency number field, the language suggestion banner, keyboard-only navigation (only a single Enter fill check on a coloring region), screen readers and contrast measurement.
-- **No native-speaker or expert review.** All seven languages have `nativeReviewed: false`; `reviewedBy` is `null`. The lint terms and the wording rules reduce risk but are a safety net only. The translations were written by the build agent and must be reviewed by native speakers (and the content by a pediatric diabetes professional) before wide sharing.
-- **No real assistive-technology pass** and no contrast measurement; these remain manual items.
+- **No physical printer and no print preview window.** Pagination and page counts were verified in Chromium with `Page.printToPDF` (A4 and Letter, section 3), but no sheet was printed on paper, no browser print preview dialog was opened, and ink saver on paper, printed stroke width, text inside print boxes at extra large text size, and iOS Safari printing were not checked. Firefox and Safari printing were not tested.
+- **No real phone or other browser.** Mobile layout was tested in the desktop Chromium window resized to 320 and 375 CSS px, without touch input. Real phones, Firefox, Safari and iOS Safari were not tested.
+- **No screen reader pass and no complete keyboard-only pass.** The skip link focus position was checked with script; real Tab presses, focus-visible outlines, the language menu arrow keys and a full keyboard route were not completed because the key-press automation tool became unavailable during the session. Reduced motion, browser zoom 200% and very large text were not exercised.
+- **Language suggestion banner** was not seen in the browser (its logic is covered by unit tests only).
+- **RTL on paper and on a phone**: Arabic screen layout was inspected on desktop and at 375 px (menu position), and Arabic A4 print produced the right page count (60), but printed Arabic pages and a real phone were not seen.
+- **No native-speaker or expert review.** All seven languages have `nativeReviewed: false`; `reviewedBy` is `null`. The translations were written by the build agent and must be reviewed by native speakers (and the content by a pediatric diabetes professional) before wide sharing. These flags were intentionally left unchanged.
 
-QA_CHECKLIST.md lists every manual check. None of its visual items were marked as done.
+QA_CHECKLIST.md lists every manual check and what was checked in the browser tours.
 
 ## 5. Known limitations
 
 - Word search is not available in Arabic (by spec). The word lists still exist for structural parity.
 - PNG icons for iOS home screens are not shipped (binary files are not allowed); the owner can export them from the SVG icons as described in README.
 - The site ships only the closed fact list F1-F8; any change that would need a new health statement must go through expert review first (see README and CONTENT_REVIEW.md).
-- `site.config.js` has empty `authorName` and `contactEmail`; the owner can fill them in. `siteUrl` is `https://erdalbirinci.github.io/SokeriKids/`.
+- `site.config.js` has `authorName: 'Erdal Birinci'`; `contactEmail` is empty because the owner has no public email, so the About page shows the author line only. The owner can add a real email later.
 - `scripts/lib/dom-stub.mjs` is a test tool, not a browser; passing V9/V12 does not prove pixel output.
+- The site is published at https://erdalbirinci.github.io/SokeriKids/ (GitHub Pages from `ErdalBirinci/SokeriKids`, branch `master`). After that URL, the live check is recorded in section 3 and in the commit log of the day.
 
 ## 6. Decisions
 
-All decisions are in DECISIONS.md (D1-D24), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), and the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), plus the RTL preview anchor fix (D24).
+All decisions are in DECISIONS.md (D1-D26), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25) and the deployment settings (D26).
 
 ## 7. Next steps
 
-1. Follow QA_CHECKLIST.md in real browsers (Chrome, Firefox, Safari, iOS Safari) on desktop and phone: visual layout, print preview on A4 and Letter, offline, RTL, longest-language overflow.
-2. Have each translation reviewed by a native speaker using the checklist in CONTENT_REVIEW.md, then set `nativeReviewed: true` for that language, run `npm run precache`, and commit.
-3. Have a pediatric diabetes professional review the content; if approved, set `reviewedBy` in `site.config.js`.
-4. Fill `authorName` and `contactEmail` in `site.config.js` if wanted.
-5. Optionally export PNG icons from `icons/icon.svg` for iOS home-screen use.
-6. Deploy to GitHub Pages by following README section "Deploy to GitHub Pages" (not done here; the user must push and enable Pages).
+These items need a person and cannot be done by the build agent:
+
+1. Have each translation reviewed by a native speaker using the checklist in CONTENT_REVIEW.md, then set `nativeReviewed: true` for that language, run `npm run precache`, and commit.
+2. Have a pediatric diabetes professional review the content; if approved, set `reviewedBy` in `site.config.js`, run `npm run precache`, and commit.
+3. Follow QA_CHECKLIST.md on a real printer and other browsers/devices (Chrome, Firefox, Safari, iOS Safari, a phone): print preview on A4 and Letter for the longest languages, ink saver, printed stroke width, offline install, update banner, RTL on paper, touch input.
+4. Do a screen reader and keyboard-only pass, a reduced-motion check and a browser zoom 200% check.
+5. Add a real `contactEmail` in `site.config.js` if wanted, then run `npm run precache` and commit.
+6. Optionally export PNG icons from `icons/icon.svg` for iOS home-screen use (binary files are not allowed in this repository by spec).

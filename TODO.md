@@ -79,3 +79,12 @@ A commit is made after each green phase.
 - [x] Re-audit sections 3, 4, 5 in every enabled language (facts, safety wording, neutral forms, word lists, counts)
 - [x] Run all checks, write FINAL_REPORT.md
 - [x] Exit: definition of done satisfied, honest report (what was and was not verified is stated there)
+
+## Follow-up (2026-12-19)
+- [x] RTL preview anchoring fix (D24), mobile fixes at 320/375 px (D25)
+- [x] Browser checks: light/dark contrast, PNG download, character customizer, emergency number, offline reload, headless Chrome print pagination (A4 + Letter)
+- [x] Fill `authorName`, create GitHub repository, publish with GitHub Pages (D26)
+- [x] Re-run verify + tests, update FINAL_REPORT.md, DECISIONS.md (D1-D26), QA_CHECKLIST.md, README.md
+- [ ] Native-speaker review of each language (needs people; flags stay false until then)
+- [ ] Pediatric diabetes expert review (needs a person; `reviewedBy` stays null until then)
+- [ ] Physical print, real phones, Firefox/Safari/iOS Safari, screen reader and full keyboard pass (manual QA_CHECKLIST.md)

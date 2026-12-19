@@ -4,11 +4,11 @@ The automated checks (`node scripts/verify.mjs`, `node tests/run.mjs`) run in No
 pages in a real browser: V9 (SVG art kit), V12 (every route and item) and the art and print unit tests use the
 minimal DOM stub in `scripts/lib/dom-stub.mjs`, which checks structure, attributes and text, not pixels or paper.
 The checks below need a person with a browser and a printer. Most visual items below were not verified.
-A browser tour on 2026-12-19 (packaged Chromium, desktop viewport, local server at http://127.0.0.1:8123/) checked
-the items in the next section. Print preview, other browsers, phones, offline, screen readers and native review
-remain unchecked.
+Browser checks on 2026-12-19 (packaged Chromium and headless Chrome, local server at http://127.0.0.1:8123/) covered
+the items in the next section. Physical printing, other browsers, real phones, screen readers, a full keyboard pass
+and native/expert review remain unchecked.
 
-## Checked in the 2026-12-19 browser tour (desktop Chromium only)
+## Checked on 2026-12-19 (Chromium only)
 
 - [x] All 11 routes open with no console errors and HTTP 200 for every request.
 - [x] No broken internal links; every `#route` link resolves; no external links exist.
@@ -22,9 +22,23 @@ remain unchecked.
 - [x] Arabic preview bug (D24) found and fixed: print-page previews in cards now anchor to the right in RTL and are
       visible on home, coloring, feelings, certificates, family guide and school.
 - [x] tr, es, fr, de, fi quick pass (home, puzzles, family, pack, online coloring): no view error, no overflow, no bad text.
-- [ ] Not checked in the tour: real print dialog and print preview, PNG download, character customizer, emergency number
-      field, language suggestion banner, touch/mobile widths, Firefox, Safari, iOS Safari, screen readers, light mode,
-      keyboard-only pass, offline/PWA.
+- [x] Mobile widths 320 and 375 CSS px in the desktop browser window: language dropdown stays on screen (D25), the
+      stories and settings cards do not overflow, print previews fit, footer link is 48 px high, no page-level horizontal
+      overflow on any route.
+- [x] Light and dark theme contrast script on six routes: no text ratio below 4.5:1 (3:1 for large text). Light home
+      page inspected as a screenshot.
+- [x] PNG download produced an `image/png` blob 2480x3508 (263,783 bytes), print copy kept the fills.
+- [x] Character customizer: all 8 controls change the preview, values persist after reload.
+- [x] Emergency number accepts digits, spaces, plus and hyphen only, max 15 characters, and appears only on the
+      caregiver card.
+- [x] Offline: service worker active, 115 files cached; with the local server stopped, reload, family guide and
+      Arabic content still worked from the cache.
+- [x] Print output pagination in headless Chrome `Page.printToPDF` (A4 and Letter): exact page counts for Print Pack
+      (58, 46, 60 Arabic, 64 Letter), coloring (8), family guide (8) and stories 6-8 (18).
+- [x] Deployed to GitHub Pages; live site checked with HTTP 200.
+- [ ] Not checked in Chromium: real print dialog and print preview window, physical printer output, ink saver on paper,
+      printed stroke width, iOS/Safari/Firefox, real phone/touch, full keyboard-only pass, language suggestion banner,
+      screen readers, reduced motion, browser zoom 200%, extra large text on paper, RTL on paper.
 
 ## Setup
 

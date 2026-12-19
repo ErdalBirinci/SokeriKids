@@ -3,7 +3,7 @@
 export default {
   siteName: 'Sokeri Kids',
   siteUrl: 'https://erdalbirinci.github.io/SokeriKids/',
-  authorName: '',
+  authorName: 'Erdal Birinci',
   contactEmail: '',
   reviewedBy: null
 };
