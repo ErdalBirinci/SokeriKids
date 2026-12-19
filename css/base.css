@@ -56,6 +56,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   z-index: 100;
   background: var(--primary);
   color: var(--primary-ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-s);
   text-decoration: none;

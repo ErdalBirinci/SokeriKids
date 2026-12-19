@@ -4,11 +4,12 @@ The automated checks (`node scripts/verify.mjs`, `node tests/run.mjs`) run in No
 pages in a real browser: V9 (SVG art kit), V12 (every route and item) and the art and print unit tests use the
 minimal DOM stub in `scripts/lib/dom-stub.mjs`, which checks structure, attributes and text, not pixels or paper.
 The checks below need a person with a browser and a printer. Most visual items below were not verified.
-Browser checks on 2026-12-19 (packaged Chromium and headless Chrome, local server at http://127.0.0.1:8123/) covered
-the items in the next section. Physical printing, other browsers, real phones, screen readers, a full keyboard pass
-and native/expert review remain unchecked.
+Browser checks on 2026-12-19 (packaged Chromium and headless Chrome on the local server at http://127.0.0.1:8123/,
+plus live checks on https://erdalbirinci.github.io/SokeriKids/ in Chrome with phone emulation and touch events and in
+headless Firefox 162.0.1) covered the items in the next section. Physical printing, Safari/iOS Safari, real phones,
+touch screens, screen readers, a full keyboard pass and native/expert review remain unchecked.
 
-## Checked on 2026-12-19 (Chromium only)
+## Checked on 2026-12-19 (Chromium; live phone emulation in Chrome; Firefox 162.0.1)
 
 - [x] All 11 routes open with no console errors and HTTP 200 for every request.
 - [x] No broken internal links; every `#route` link resolves; no external links exist.
@@ -38,6 +39,20 @@ and native/expert review remain unchecked.
 - [x] Home hero (D27): screenshots in English light and dark, Arabic RTL and at 375 px; all seven languages show no
       clipped play-button labels and no horizontal overflow; the three play buttons open Coloring, Puzzles and Stories.
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
+- [x] Live site in Chrome 159 headless with mobile device emulation, touch events and mobile user agents: Android
+      profile 360x800@3x, iPhone-user-agent profile 390x844@3x and small profile 320x568@2x. No horizontal overflow
+      on Home in English or Arabic (360 px profile, RTL); play buttons 278x86, 308x86 and 238x86 px with no clipped
+      labels; real touch taps (touchStart/touchEnd) on all three buttons opened `#coloring`, `#puzzles` and `#stories`;
+      header, nav and footer controls measure 48 px high. Skip link measured 41 px high and was fixed to 48 px (D28).
+- [x] Live site in real Firefox 162.0.1 (headless, WebDriver BiDi) at 390x844 with DPR 3 and at 1280x900: no
+      horizontal overflow, no console errors, hero art above text at 390 px and text above art at 1280 px, play buttons
+      308x86 and 160x116 px with no clipping, all three buttons open the right pages. Desktop Firefox only (no touch
+      events); Firefox for Android/iOS was not tested.
+- [x] Safari and iOS Safari: not tested (no WebKit browser on this Windows machine).
+- [ ] Not checked in Chromium: real print dialog and print preview window, physical printer output, ink saver on paper,
+      printed stroke width, Safari and iOS Safari, real phone and touch screen, Firefox for Android/iOS, full
+      keyboard-only pass, language suggestion banner, screen readers, reduced motion, browser zoom 200%, extra large
+      text on paper, RTL on paper.
 - [ ] Not checked in Chromium: real print dialog and print preview window, physical printer output, ink saver on paper,
       printed stroke width, iOS/Safari/Firefox, real phone/touch, full keyboard-only pass, language suggestion banner,
       screen readers, reduced motion, browser zoom 200%, extra large text on paper, RTL on paper.
@@ -92,7 +107,8 @@ and native/expert review remain unchecked.
 - [ ] Visible focus on every interactive element.
 - [ ] Screen reader pass (VoiceOver/NVDA): landmarks, headings, buttons, puzzle labels, coloring regions,
       SVG images have names, decorative art is skipped.
-- [ ] Touch targets are at least 48 px on a phone.
+- [ ] Touch targets are at least 48 px on a phone (measured on emulated phone profiles and in Firefox: all Home
+      controls are 48 px or more high; skip link fixed to 48 px, D28; real touch screen not checked).
 - [ ] Contrast is sufficient in light and dark mode.
 - [ ] Reduced motion is respected.
 - [ ] Very large text: text size setting and browser zoom to 200% cause no clipped content.

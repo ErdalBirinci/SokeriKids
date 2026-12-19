@@ -19,7 +19,7 @@ Included:
 - PWA: manifest, SVG icons, generated precache list, service worker, update banner, offline use after the first visit.
 - About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, licenses, language review status.
 - Accessibility baseline: skip link, landmarks, logical headings, visible focus, 48 px touch targets, reduced motion, dark mode, logical CSS for RTL, bidirectional text helpers for names.
-- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D27), TODO.md, QA_CHECKLIST.md, this report.
+- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D28), TODO.md, QA_CHECKLIST.md, this report.
 
 ## 2. Languages
 
@@ -52,7 +52,7 @@ Last run on the final worktree:
   - V8 HTML lang, viewport, title, landmarks, accessible names.
   - V9 SVG generators produce well-formed output, line-mode regions and labels (in the DOM stub).
   - V10 precache list matches the real files, manifest and icons exist, `sw.js` parses.
-  - V11 repository size and binary check (158 tracked files, 758.4 KB), JS line-count limits (warn above 400 lines, fail above 600).
+  - V11 repository size and binary check (159 tracked files, 771.3 KB), JS line-count limits (warn above 400 lines, fail above 600).
   - V12 every route, item, band, coloring page and story renders for every enabled language, with the right `lang` and `dir` (including `ar` with `dir="rtl"`), in the DOM stub.
   - V13 logical CSS properties only.
   - V14 the child's name is inserted only through the bidi helper.
@@ -80,12 +80,15 @@ Last run on the final worktree:
   - Deployment: the repository `ErdalBirinci/SokeriKids` was created on GitHub (public, branch `master`), pushed, and GitHub Pages was enabled from the root folder.
   - Continuous checks: `.github/workflows/checks.yml` (GitHub Actions, Node.js 24) runs `node scripts/verify.mjs` and `node tests/run.mjs` on every push and pull request, with read-only repository permissions. The first run on `master` completed with conclusion `success` (both steps passed); local runs stayed green too.
   - Home hero (D27): inspected as screenshots in English (light and dark), Arabic RTL and at 375 px. All seven languages were checked for clipped play-button labels and horizontal overflow (none). The three play buttons open `#coloring`, `#puzzles` and `#stories`. The browser console showed no errors from the new page (the two blob fetch errors in the log came from an earlier PNG test and are blocked by design by the CSP). V12 renders the new home in all seven languages.
+  - Live site on phone profiles (Chrome 159 headless on `https://erdalbirinci.github.io/SokeriKids/` with mobile device emulation, touch events and mobile user agents): 360x800@3x (Android profile), 390x844@3x (iPhone user agent) and 320x568@2x. Home in English had no horizontal overflow and no overflowing element; play buttons measured 278x86, 308x86 and 238x86 px with no clipped labels; touch taps (`touchStart`/`touchEnd`) on all three play buttons opened `#coloring`, `#puzzles` and `#stories`; header, nav and footer controls measured 48 px high. Arabic RTL at 360 px showed no horizontal overflow. The skip link was the only control under 44 px (41 px high); it was fixed to `min-height: 48px` (D28) and re-measured on the live site after deployment (all Home controls 48 px or more).
+  - Live site in real Firefox 162.0.1 (headless, WebDriver BiDi) at 390x844 with DPR 3 and at 1280x900: no horizontal overflow, no console errors, hero art above text at 390 px and text above art at 1280 px, play buttons 308x86 and 160x116 px with no clipping, and all three buttons opened the right pages. This is desktop Firefox without touch events; Firefox for Android and iOS was not tested.
+  - Safari and iOS Safari were not tested: this Windows machine has no WebKit browser.
   - Live check after the Pages build: `https://erdalbirinci.github.io/SokeriKids/` returned HTTP 200, the Pages build status was `built`, and SHA-256 hashes of 11 deployed files (`index.html`, `site.config.js`, `css/components.css`, `css/layout.css`, `js/main.js`, `sw.js`, `precache-manifest.js`, `manifest.webmanifest`, `content/i18n/ar/ui.js`, `content/i18n/tr/ui.js`, `scripts/verify.mjs`) matched the local files.
 
 ## 4. What was NOT verified
 
 - **No physical printer and no print preview window.** Pagination and page counts were verified in Chromium with `Page.printToPDF` (A4 and Letter, section 3), but no sheet was printed on paper, no browser print preview dialog was opened, and ink saver on paper, printed stroke width, text inside print boxes at extra large text size, and iOS Safari printing were not checked. Firefox and Safari printing were not tested.
-- **No real phone or other browser.** Mobile layout was tested in the desktop Chromium window resized to 320 and 375 CSS px, without touch input. Real phones, Firefox, Safari and iOS Safari were not tested.
+- **No real phone and no Safari/WebKit.** Mobile layout was tested in the desktop Chromium window at 320 and 375 CSS px, in Chrome 159 headless on the live site with phone profiles (360, 390 and 320 px), mobile user agents and emulated touch events, and in real desktop Firefox 162.0.1 at 390 px. Real phones, real touch screens, Safari, iOS Safari and Firefox for Android/iOS were not tested because this Windows machine has no WebKit browser and no connected phone.
 - **No screen reader pass and no complete keyboard-only pass.** The skip link focus position was checked with script; real Tab presses, focus-visible outlines, the language menu arrow keys and a full keyboard route were not completed because the key-press automation tool became unavailable during the session. Reduced motion, browser zoom 200% and very large text were not exercised.
 - **Language suggestion banner** was not seen in the browser (its logic is covered by unit tests only).
 - **RTL on paper and on a phone**: Arabic screen layout was inspected on desktop and at 375 px (menu position), and Arabic A4 print produced the right page count (60), but printed Arabic pages and a real phone were not seen.
@@ -104,7 +107,7 @@ QA_CHECKLIST.md lists every manual check and what was checked in the browser tou
 
 ## 6. Decisions
 
-All decisions are in DECISIONS.md (D1-D27), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25), the deployment settings (D26) and the home hero (D27).
+All decisions are in DECISIONS.md (D1-D28), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25), the deployment settings (D26), the home hero (D27) and the skip-link touch-target fix (D28).
 
 ## 7. Next steps
 
@@ -112,7 +115,7 @@ These items need a person and cannot be done by the build agent:
 
 1. Have each translation reviewed by a native speaker using the checklist in CONTENT_REVIEW.md, then set `nativeReviewed: true` for that language, run `npm run precache`, and commit.
 2. Have a pediatric diabetes professional review the content; if approved, set `reviewedBy` in `site.config.js`, run `npm run precache`, and commit.
-3. Follow QA_CHECKLIST.md on a real printer and other browsers/devices (Chrome, Firefox, Safari, iOS Safari, a phone): print preview on A4 and Letter for the longest languages, ink saver, printed stroke width, offline install, update banner, RTL on paper, touch input.
+3. Follow QA_CHECKLIST.md on a real printer, a real phone, Safari/iOS Safari and Firefox for Android/iOS: print preview on A4 and Letter for the longest languages, ink saver, printed stroke width, offline install, update banner, RTL on paper, real touch input.
 4. Do a screen reader and keyboard-only pass, a reduced-motion check and a browser zoom 200% check.
 5. Add a real `contactEmail` in `site.config.js` if wanted, then run `npm run precache` and commit.
 6. Optionally export PNG icons from `icons/icon.svg` for iOS home-screen use (binary files are not allowed in this repository by spec).

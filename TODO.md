@@ -89,4 +89,6 @@ A commit is made after each green phase.
 - [ ] Pediatric diabetes expert review (needs a person; `reviewedBy` stays null until then)
 - [x] GitHub Actions workflow `.github/workflows/checks.yml` runs `node scripts/verify.mjs` and `node tests/run.mjs` on every push and pull request
 - [x] Child-friendly home hero (D27): colorful scene with the child's character, Wobbly and Sparky, greeting, prompt and three play buttons; seven languages; checked in light, dark, RTL and at 375/320 px
-- [ ] Physical print, real phones, Firefox/Safari/iOS Safari, screen reader and full keyboard pass (manual QA_CHECKLIST.md)
+- [x] Live-site mobile check in Chrome with phone profiles and touch events (360/390/320 px), plus Arabic RTL at 360 px: no horizontal overflow, play buttons tap and navigate, skip link raised to 48 px (D28)
+- [x] Live-site check in real Firefox 162.0.1 (headless WebDriver BiDi) at 390 px and 1280 px: no horizontal overflow, play buttons fit and navigate, no console errors
+- [ ] Physical print, real phones, Safari/iOS Safari, Firefox for Android/iOS, screen reader and full keyboard pass (manual QA_CHECKLIST.md)
