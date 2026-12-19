@@ -6,7 +6,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 8% 0%, var(--page-glow-1), transparent 70%),
+    radial-gradient(ellipse 60% 36% at 96% 18%, var(--page-glow-2), transparent 72%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, var(--page-glow-3), transparent 75%);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -20,7 +25,8 @@ body.text-large { font-size: 112.5%; --text-scale: 1.12; }
 body.text-xlarge { font-size: 125%; --text-scale: 1.25; }
 body.spacing-wide { line-height: 1.95; letter-spacing: 0.02em; word-spacing: 0.14em; }
 
-h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; margin-block: 0 var(--space-3); }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; margin-block: 0 var(--space-3); letter-spacing: -0.01em; text-wrap: balance; }
+::selection { background: var(--primary); color: var(--primary-ink); }
 h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
 h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
 h3 { font-size: 1.15rem; }

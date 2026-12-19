@@ -44,8 +44,11 @@ export function render(ctx) {
   ]);
 
   const bandBox = h('div', { class: 'home-band' }, [
-    h('h2', { class: 'section-title', text: ui.home.bandTitle }),
-    h('p', { class: 'muted', text: ui.home.bandHelp }),
+    h('div', { class: 'band-icon', 'aria-hidden': 'true' }, [homeIcon('child', { idPrefix: 'home-band-icon', className: 'band-icon-svg' })]),
+    h('div', { class: 'band-text' }, [
+      h('h2', { class: 'section-title', text: ui.home.bandTitle }),
+      h('p', { class: 'muted', text: ui.home.bandHelp })
+    ]),
     bandPicker(ctx)
   ]);
 
@@ -73,6 +76,7 @@ export function render(ctx) {
     ctx.print(puzzlePagesFor(item, ctx.bundle, { site: ctx.site, showAnswer: false }));
   };
 
+  const mazePreview = puzzlePagesFor({ type: 'maze', data: generateMazeFor(band, 7) }, ctx.bundle, { site: ctx.site, showAnswer: false })[0];
   const tiles = grid([
     card(ui.home.tileColoringTitle, [
       h('p', { text: ui.home.tileColoringText }),
@@ -82,17 +86,26 @@ export function render(ctx) {
       className: 'tile-card tint-pink',
       actions: [btn(ui.common.printThisPage, () => ctx.print([coloringPage({ id: 1, band, ...base })]))]
     }),
-    card(ui.home.tileMazeTitle, [h('p', { text: ui.home.tileMazeText })], {
+    card(ui.home.tileMazeTitle, [
+      h('p', { text: ui.home.tileMazeText }),
+      previewBox(mazePreview, 'preview-small')
+    ], {
       icon: homeIcon('maze', { idPrefix: 'home-icon-tile-maze', className: 'card-icon' }),
       className: 'tile-card tint-violet',
       actions: [btn(ui.common.printThisPage, printMaze)]
     }),
-    card(ui.home.tileFeelingsTitle, [h('p', { text: ui.home.tileFeelingsText })], {
+    card(ui.home.tileFeelingsTitle, [
+      h('p', { text: ui.home.tileFeelingsText }),
+      previewBox(feelingsPages(ctx.bundle, ctx.settings, ctx.site)[0], 'preview-small')
+    ], {
       icon: homeIcon('feelings', { idPrefix: 'home-icon-tile-feelings', className: 'card-icon' }),
       className: 'tile-card tint-amber',
       actions: [btn(ui.common.printThisPage, () => ctx.print([feelingsPages(ctx.bundle, ctx.settings, ctx.site)[0]]))]
     }),
-    card(ui.home.tileCertificateTitle, [h('p', { text: ui.home.tileCertificateText })], {
+    card(ui.home.tileCertificateTitle, [
+      h('p', { text: ui.home.tileCertificateText }),
+      previewBox(certificatePage({ id: ctx.bundle.certificates[0].id, ...base }), 'preview-small')
+    ], {
       icon: homeIcon('award', { idPrefix: 'home-icon-tile-cert', className: 'card-icon' }),
       className: 'tile-card tint-mint',
       actions: [btn(ui.common.printThisPage, () => ctx.print([certificatePage({ id: ctx.bundle.certificates[0].id, ...base })]))]

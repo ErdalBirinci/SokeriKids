@@ -48,6 +48,10 @@ touch screens, screen readers, a full keyboard pass and native/expert review rem
 - [x] Automatic updates (D31): a tab controlled by the old cache reloaded by itself into the new worker and cache without
       clicking the update banner; a changed precache version plus `reg.update()` made the page reload by itself into the
       new cache; fresh private window on the live site showed the new hero.
+- [x] Premium visual refresh (D32): frosted sticky header, gradient nav pills, plum gradient footer, pastel page-header banners,
+      elevated tinted cards, framed paper previews and mini previews on all four home print tiles; seen in light and dark at
+      1366 px (home, coloring, puzzles, settings, About) and Arabic RTL; no page overflow on any of the 11 routes at desktop,
+      in Arabic RTL or at 305 CSS px, and all controls at least 44 px high on the small screen.
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
 - [x] Live site in Chrome 159 headless with mobile device emulation, touch events and mobile user agents: Android
       profile 360x800@3x, iPhone-user-agent profile 390x844@3x and small profile 320x568@2x. No horizontal overflow
