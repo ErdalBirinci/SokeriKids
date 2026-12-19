@@ -76,6 +76,6 @@ A commit is made after each green phase.
 - [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 9: Final audit
-- [ ] Re-audit sections 3, 4, 5 in every enabled language
-- [ ] Run all checks, write FINAL_REPORT.md
-- [ ] Exit: definition of done satisfied, honest report
+- [x] Re-audit sections 3, 4, 5 in every enabled language (facts, safety wording, neutral forms, word lists, counts)
+- [x] Run all checks, write FINAL_REPORT.md
+- [x] Exit: definition of done satisfied, honest report (what was and was not verified is stated there)
