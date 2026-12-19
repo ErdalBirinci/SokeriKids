@@ -38,6 +38,9 @@ touch screens, screen readers, a full keyboard pass and native/expert review rem
       (58, 46, 60 Arabic, 64 Letter), coloring (8), family guide (8) and stories 6-8 (18).
 - [x] Home hero (D27): screenshots in English light and dark, Arabic RTL and at 375 px; all seven languages show no
       clipped play-button labels and no horizontal overflow; the three play buttons open Coloring, Puzzles and Stories.
+- [x] Home visual refresh (D29): screenshots in English light and dark, 375 px and 320 px mobile, and Arabic RTL on desktop;
+      no horizontal overflow in any of the seven languages, no clipped hero title or play-button label, three play buttons open
+      the right pages; empty console; V12 passes with the new SVG art (unique `data-region` on every filled shape).
 - [x] Deployed to GitHub Pages; live site checked with HTTP 200.
 - [x] Live site in Chrome 159 headless with mobile device emulation, touch events and mobile user agents: Android
       profile 360x800@3x, iPhone-user-agent profile 390x844@3x and small profile 320x568@2x. No horizontal overflow

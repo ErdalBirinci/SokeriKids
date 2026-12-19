@@ -91,4 +91,5 @@ A commit is made after each green phase.
 - [x] Child-friendly home hero (D27): colorful scene with the child's character, Wobbly and Sparky, greeting, prompt and three play buttons; seven languages; checked in light, dark, RTL and at 375/320 px
 - [x] Live-site mobile check in Chrome with phone profiles and touch events (360/390/320 px), plus Arabic RTL at 360 px: no horizontal overflow, play buttons tap and navigate, skip link raised to 48 px (D28)
 - [x] Live-site check in real Firefox 162.0.1 (headless WebDriver BiDi) at 390 px and 1280 px: no horizontal overflow, play buttons fit and navigate, no console errors
+- [x] Modern home visual refresh (D29): new flat hero illustration (`js/art/homeart.js`), sticker-style play buttons, icon cards, dotted pastel hero; no external assets, no new text keys; checked in light/dark, 375/320 px, Arabic RTL and all seven languages
 - [ ] Physical print, real phones, Safari/iOS Safari, Firefox for Android/iOS, screen reader and full keyboard pass (manual QA_CHECKLIST.md)

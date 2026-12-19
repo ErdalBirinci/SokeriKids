@@ -24,6 +24,7 @@ export function bandPicker(ctx, { label = null } = {}) {
 
 export function card(title, body, options = {}) {
   const children = [];
+  if (options.icon) children.push(options.icon);
   if (title) children.push(h('h3', { class: 'card-title', text: title }));
   if (Array.isArray(body)) children.push(...body);
   else if (body) children.push(body);

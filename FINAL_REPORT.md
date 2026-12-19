@@ -8,7 +8,7 @@ A free, privacy-first, static, offline-capable website with printable and intera
 
 Included:
 
-- Home screen: a colorful welcome hero for children. It shows a `cover` scene with the child's custom character, Wobbly and Sparky, a greeting pill, the title and project intro, a short child-facing prompt and three large play buttons that open Coloring, Puzzles and Stories. Below it come the age band picker, the grown-up entry cards and the quick print tiles.
+- Home screen: a modern illustrated welcome hero for children. A white-framed flat illustration (park, sun, rainbow, clouds, balloons, flowers, the child's custom character, Wobbly and Sparky) is drawn entirely in SVG/CSS with no external assets. The hero has a dotted pastel gradient, a greeting pill, the title with a colored accent bar, a note-style intro, a short child-facing prompt and three big sticker-style play buttons with colored edges and 64x64 icons (Coloring, Puzzles, Stories). Below it come the age band picker, three tinted entry cards with icon badges, four quick print tiles with icon badges, and a lock-icon privacy note.
 - 8 SVG coloring pages (simple line art for 3-5, more detail for 6-8 and 9-12), printable, plus interactive coloring (tap or keyboard fill, 24-color palette, eraser, undo/redo up to 50, reset, PNG download 2480x3508, print colored page).
 - 5 puzzle types: mazes, word searches, matching (shadows, faces, situations), spot the difference, connect the dots. Seeded and deterministic, with answer keys, "New puzzle", print with or without answers.
 - Story A "Wobbly Visits" (3-5: 8 pages, 6-8: 10 pages, 9-12: 12 pages) and Story B "Sparky Asks Questions" (6-8: 8 pages, 9-12: 10 pages), each with colorable scenes, on-screen reader, print, and a final "note for grown-ups" page.
@@ -19,7 +19,7 @@ Included:
 - PWA: manifest, SVG icons, generated precache list, service worker, update banner, offline use after the first visit.
 - About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, licenses, language review status.
 - Accessibility baseline: skip link, landmarks, logical headings, visible focus, 48 px touch targets, reduced motion, dark mode, logical CSS for RTL, bidirectional text helpers for names.
-- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D28), TODO.md, QA_CHECKLIST.md, this report.
+- Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D29), TODO.md, QA_CHECKLIST.md, this report.
 
 ## 2. Languages
 
@@ -52,7 +52,7 @@ Last run on the final worktree:
   - V8 HTML lang, viewport, title, landmarks, accessible names.
   - V9 SVG generators produce well-formed output, line-mode regions and labels (in the DOM stub).
   - V10 precache list matches the real files, manifest and icons exist, `sw.js` parses.
-  - V11 repository size and binary check (159 tracked files, 771.3 KB), JS line-count limits (warn above 400 lines, fail above 600).
+  - V11 repository size and binary check (160 tracked files, 795.1 KB), JS line-count limits (warn above 400 lines, fail above 600).
   - V12 every route, item, band, coloring page and story renders for every enabled language, with the right `lang` and `dir` (including `ar` with `dir="rtl"`), in the DOM stub.
   - V13 logical CSS properties only.
   - V14 the child's name is inserted only through the bidi helper.
@@ -80,6 +80,7 @@ Last run on the final worktree:
   - Deployment: the repository `ErdalBirinci/SokeriKids` was created on GitHub (public, branch `master`), pushed, and GitHub Pages was enabled from the root folder.
   - Continuous checks: `.github/workflows/checks.yml` (GitHub Actions, Node.js 24) runs `node scripts/verify.mjs` and `node tests/run.mjs` on every push and pull request, with read-only repository permissions. The first run on `master` completed with conclusion `success` (both steps passed); local runs stayed green too.
   - Home hero (D27): inspected as screenshots in English (light and dark), Arabic RTL and at 375 px. All seven languages were checked for clipped play-button labels and horizontal overflow (none). The three play buttons open `#coloring`, `#puzzles` and `#stories`. The browser console showed no errors from the new page (the two blob fetch errors in the log came from an earlier PNG test and are blocked by design by the CSP). V12 renders the new home in all seven languages.
+  - Home visual refresh (D29): the new `js/art/homeart.js` illustration, icons and doodles render in the packaged Chromium. Screenshots were inspected in English (light and dark), at 375 px and 320 px, and in Arabic RTL on desktop (art left, text right, buttons right to left). All seven languages were checked on the home screen: no page-level horizontal overflow, no clipped hero title or play-button label, and empty console. The three play buttons open `#coloring`, `#puzzles` and `#stories`. Mobile widths 375 and 320 px have no overflow on the home screen and all controls are at least 48 px high. V1-V14 pass, including V12 with the new SVG trees.
   - Live site on phone profiles (Chrome 159 headless on `https://erdalbirinci.github.io/SokeriKids/` with mobile device emulation, touch events and mobile user agents): 360x800@3x (Android profile), 390x844@3x (iPhone user agent) and 320x568@2x. Home in English had no horizontal overflow and no overflowing element; play buttons measured 278x86, 308x86 and 238x86 px with no clipped labels; touch taps (`touchStart`/`touchEnd`) on all three play buttons opened `#coloring`, `#puzzles` and `#stories`; header, nav and footer controls measured 48 px high. Arabic RTL at 360 px showed no horizontal overflow. The skip link was the only control under 44 px (41 px high); it was fixed to `min-height: 48px` (D28) and re-measured on the live site after deployment (all Home controls 48 px or more).
   - Live site in real Firefox 162.0.1 (headless, WebDriver BiDi) at 390x844 with DPR 3 and at 1280x900: no horizontal overflow, no console errors, hero art above text at 390 px and text above art at 1280 px, play buttons 308x86 and 160x116 px with no clipping, and all three buttons opened the right pages. This is desktop Firefox without touch events; Firefox for Android and iOS was not tested.
   - Safari and iOS Safari were not tested: this Windows machine has no WebKit browser.
@@ -107,7 +108,7 @@ QA_CHECKLIST.md lists every manual check and what was checked in the browser tou
 
 ## 6. Decisions
 
-All decisions are in DECISIONS.md (D1-D28), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25), the deployment settings (D26), the home hero (D27) and the skip-link touch-target fix (D28).
+All decisions are in DECISIONS.md (D1-D29), including helper modules (D2), site URL exception for V7 (D3), word search levels (D4), page counts including the note page (D5), reading-limit interpretation (D6), Arabic word search off (D7), precache scope (D8), DOM stub (D9), About text location (D10), Turkish names (D11), French typography (D12), "a special helper" for F1 outside `facts.js` (D13), puzzles printed with and without answers and the 60-page threshold (D14), V14 implementation (D15), V12 shell (D16), stub use (D17), the wording decisions for tr (D18), es (D19), fr (D20), de (D21), fi (D22) and ar (D23), the RTL preview anchor fix (D24), the mobile fixes (D25), the deployment settings (D26), the home hero (D27), the skip-link touch-target fix (D28) and the home visual refresh (D29).
 
 ## 7. Next steps
 

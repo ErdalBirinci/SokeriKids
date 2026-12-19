@@ -1,23 +1,15 @@
-// Home screen: playful hero for children, age band selector, three entry points and quick print tiles.
+// Home screen: modern illustrated hero for children, age band selector, three entry points and quick print tiles.
 import { h } from '../dom.js';
 import { bandPicker, btn, card, grid, previewBox } from './parts.js';
 import { coloringPage, feelingsPages, certificatePage, puzzlePagesFor } from '../printables.js';
 import { generateMazeFor } from '../puzzles/index.js';
-import { sceneSvg } from '../art/scenes.js';
-import { svgRoot } from '../art/svg.js';
-import { buildProp } from '../art/props.js';
+import { homeHeroArt, homeIcon, homeDoodle } from '../art/homeart.js';
 
-function playIcon(propName, idPrefix) {
-  return svgRoot('0 0 64 64', { mode: 'color', class: 'play-icon', 'aria-hidden': 'true' }, [
-    buildProp(propName, { mode: 'color', detail: 2, idPrefix, x: 32, y: 34, scale: 0.78 })
-  ]);
-}
-
-function playButton(ctx, route, label, propName, idPrefix) {
+function playButton(ctx, route, label, iconName, accent, idPrefix) {
   return h('button', {
-    type: 'button', class: 'play-btn', onClick: () => ctx.go(route)
+    type: 'button', class: 'play-btn ' + accent, onClick: () => ctx.go(route)
   }, [
-    playIcon(propName, idPrefix),
+    homeIcon(iconName, { idPrefix, className: 'play-icon' }),
     h('span', { class: 'play-label', text: label })
   ]);
 }
@@ -27,28 +19,27 @@ export function render(ctx) {
   const band = ctx.settings.ageBand;
   const base = { bundle: ctx.bundle, settings: ctx.settings, site: ctx.site };
 
-  const heroScene = sceneSvg('cover', {
-    mode: 'color', detail: 2, character: ctx.settings.character, expression: 'happy',
-    idPrefix: 'home-hero', label: ui.art.sceneLabel
+  const heroArt = homeHeroArt({
+    character: ctx.settings.character, expression: 'happy', idPrefix: 'home-hero', label: ui.art.sceneLabel
   });
-  heroScene.classList.add('hero-scene');
 
   const hero = h('section', { class: 'hero', 'aria-labelledby': 'home-title' }, [
-    h('span', { class: 'hero-spark hero-spark-1', 'aria-hidden': 'true', text: '\u2605' }),
-    h('span', { class: 'hero-spark hero-spark-2', 'aria-hidden': 'true', text: '\u2726' }),
-    h('span', { class: 'hero-spark hero-spark-3', 'aria-hidden': 'true', text: '\u2605' }),
+    homeDoodle('sparkle', { className: 'hero-doodle hero-doodle-1', idPrefix: 'hero-doodle-1' }),
+    homeDoodle('ring', { className: 'hero-doodle hero-doodle-2', idPrefix: 'hero-doodle-2' }),
+    homeDoodle('plus', { className: 'hero-doodle hero-doodle-3', idPrefix: 'hero-doodle-3' }),
+    homeDoodle('dots', { className: 'hero-doodle hero-doodle-4', idPrefix: 'hero-doodle-4' }),
     h('div', { class: 'hero-text' }, [
       h('p', { class: 'hero-hi', text: ui.home.heroHi }),
       h('h1', { class: 'hero-title', id: 'home-title', text: ui.home.title }),
       h('p', { class: 'hero-intro', text: ui.home.intro }),
       h('p', { class: 'hero-prompt', text: ui.home.heroPrompt }),
       h('div', { class: 'play-grid' }, [
-        playButton(ctx, 'coloring', ui.nav.coloring, 'balloon', 'home-play-coloring'),
-        playButton(ctx, 'puzzles', ui.nav.puzzles, 'star', 'home-play-puzzles'),
-        playButton(ctx, 'stories', ui.nav.stories, 'book', 'home-play-stories')
+        playButton(ctx, 'coloring', ui.nav.coloring, 'paint', 'play-coloring', 'home-play-coloring'),
+        playButton(ctx, 'puzzles', ui.nav.puzzles, 'puzzle', 'play-puzzles', 'home-play-puzzles'),
+        playButton(ctx, 'stories', ui.nav.stories, 'book', 'play-stories', 'home-play-stories')
       ])
     ]),
-    h('div', { class: 'hero-art' }, [heroScene])
+    h('div', { class: 'hero-art' }, [heroArt])
   ]);
 
   const bandBox = h('div', { class: 'home-band' }, [
@@ -59,12 +50,18 @@ export function render(ctx) {
 
   const entries = grid([
     card(ui.home.forChildTitle, [h('p', { text: ui.home.forChildText })], {
+      icon: homeIcon('child', { idPrefix: 'home-icon-child', className: 'card-icon' }),
+      className: 'entry-card tint-pink',
       actions: [btn(ui.home.forChildAction, () => ctx.go('coloring'), { primary: true })]
     }),
     card(ui.home.forFamilyTitle, [h('p', { text: ui.home.forFamilyText })], {
+      icon: homeIcon('family', { idPrefix: 'home-icon-family', className: 'card-icon' }),
+      className: 'entry-card tint-amber',
       actions: [btn(ui.home.forFamilyAction, () => ctx.go('family'))]
     }),
     card(ui.home.forSchoolTitle, [h('p', { text: ui.home.forSchoolText })], {
+      icon: homeIcon('school', { idPrefix: 'home-icon-school', className: 'card-icon' }),
+      className: 'entry-card tint-sky',
       actions: [btn(ui.home.forSchoolAction, () => ctx.go('school'))]
     })
   ], 'entry-grid');
@@ -79,12 +76,24 @@ export function render(ctx) {
     card(ui.home.tileColoringTitle, [
       h('p', { text: ui.home.tileColoringText }),
       previewBox(coloringPage({ id: 1, band, ...base }), 'preview-small')
-    ], { actions: [btn(ui.common.printThisPage, () => ctx.print([coloringPage({ id: 1, band, ...base })]))] }),
-    card(ui.home.tileMazeTitle, [h('p', { text: ui.home.tileMazeText })], { actions: [btn(ui.common.printThisPage, printMaze)] }),
+    ], {
+      icon: homeIcon('paint', { idPrefix: 'home-icon-tile-coloring', className: 'card-icon' }),
+      className: 'tile-card tint-pink',
+      actions: [btn(ui.common.printThisPage, () => ctx.print([coloringPage({ id: 1, band, ...base })]))]
+    }),
+    card(ui.home.tileMazeTitle, [h('p', { text: ui.home.tileMazeText })], {
+      icon: homeIcon('maze', { idPrefix: 'home-icon-tile-maze', className: 'card-icon' }),
+      className: 'tile-card tint-violet',
+      actions: [btn(ui.common.printThisPage, printMaze)]
+    }),
     card(ui.home.tileFeelingsTitle, [h('p', { text: ui.home.tileFeelingsText })], {
+      icon: homeIcon('feelings', { idPrefix: 'home-icon-tile-feelings', className: 'card-icon' }),
+      className: 'tile-card tint-amber',
       actions: [btn(ui.common.printThisPage, () => ctx.print([feelingsPages(ctx.bundle, ctx.settings, ctx.site)[0]]))]
     }),
     card(ui.home.tileCertificateTitle, [h('p', { text: ui.home.tileCertificateText })], {
+      icon: homeIcon('award', { idPrefix: 'home-icon-tile-cert', className: 'card-icon' }),
+      className: 'tile-card tint-mint',
       actions: [btn(ui.common.printThisPage, () => ctx.print([certificatePage({ id: ctx.bundle.certificates[0].id, ...base })]))]
     })
   ], 'tiles-grid');
@@ -94,6 +103,9 @@ export function render(ctx) {
     bandBox,
     entries,
     h('section', { class: 'home-print' }, [h('h2', { class: 'section-title', text: ui.home.printNow }), tiles]),
-    h('p', { class: 'privacy-note', text: ui.home.privacy })
+    h('p', { class: 'privacy-note' }, [
+      homeIcon('lock', { idPrefix: 'home-icon-lock', className: 'privacy-icon' }),
+      h('span', { text: ui.home.privacy })
+    ])
   ]);
 }

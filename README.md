@@ -10,7 +10,7 @@ Health-related sentences come only from a closed list of eight facts (F1-F8) in 
 
 ## Features
 
-- **Home:** a colorful welcome hero for children with the child's own character, Wobbly and Sparky, a short prompt and three big play buttons (Coloring, Puzzles, Stories).
+- **Home:** a modern illustrated welcome hero for children with the child's own character, Wobbly and Sparky, a short prompt and three big sticker-style play buttons (Coloring, Puzzles, Stories), followed by colored icon cards for the age band picker, entry cards and quick print tiles.
 - **Coloring pages (8)**: line art for ages 3-5 (simple shapes) and 6-8/9-12 (more detail). Print them, or color them online (tap or click a shape, 24 colors, eraser, undo/redo, reset, download PNG, print the colored page).
 - **Puzzles**: mazes, word searches, matching, spot the difference and connect the dots. Every puzzle is generated from a seed, so it is reproducible, and each has an answer key.
 - **Stories**: Story A "Wobbly Visits" in three versions (8 / 10 / 12 pages) and Story B "Sparky Asks Questions" (8 / 10 pages), with colorable illustrations and a note page for grown-ups. Read on screen or print.
