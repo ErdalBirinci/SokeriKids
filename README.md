@@ -31,12 +31,12 @@ No accounts, no cookies, no analytics, no tracking and no network requests. Noth
 | Code | Language | Direction | Status | Native review | Length factor |
 |------|----------|-----------|--------|---------------|---------------|
 | en | English | ltr | enabled (source of truth) | not yet reviewed | 1.0 |
-| tr | Türkçe | ltr | added in Phase 8a | not yet reviewed | 1.15 |
-| es | Español | ltr | added in Phase 8b | not yet reviewed | 1.25 |
-| fr | Français | ltr | added in Phase 8c | not yet reviewed | 1.3 |
-| de | Deutsch | ltr | added in Phase 8d | not yet reviewed | 1.3 |
-| fi | Suomi | ltr | added in Phase 8e | not yet reviewed | 1.25 |
-| ar | العربية | rtl | added in Phase 8f (word search disabled) | not yet reviewed | 1.0 |
+| tr | Türkçe | ltr | enabled (Phase 8a) | not yet reviewed | 1.15 |
+| es | Español | ltr | enabled (Phase 8b) | not yet reviewed | 1.25 |
+| fr | Français | ltr | enabled (Phase 8c) | not yet reviewed | 1.3 |
+| de | Deutsch | ltr | enabled (Phase 8d) | not yet reviewed | 1.3 |
+| fi | Suomi | ltr | enabled (Phase 8e) | not yet reviewed | 1.25 |
+| ar | العربية | rtl | enabled (Phase 8f, word search disabled) | not yet reviewed | 1.0 |
 
 The live table is the Language section of the About and Safety page, which reads `content/languages.js` and `site.config.js`. For every enabled language except English, a small dismissible notice says that the translation has not yet been checked by a native speaker, shown only while `nativeReviewed` is `false`.
 

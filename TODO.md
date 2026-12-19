@@ -72,8 +72,8 @@ A commit is made after each green phase.
 - [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8f: Arabic (ar)
-- [ ] Content files natively, lint-terms/ar.js, palette, RTL layout checks
-- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+- [x] Content files natively, lint-terms/ar.js, palette, RTL layout checks (V12 renders ar with dir=rtl in the DOM stub; CSS uses logical properties only; no real browser was available)
+- [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 9: Final audit
 - [ ] Re-audit sections 3, 4, 5 in every enabled language

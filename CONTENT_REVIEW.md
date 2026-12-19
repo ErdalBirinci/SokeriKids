@@ -368,6 +368,66 @@ Gendered-form and wording decisions (fi):
 - Everyday term: "verensokeri". Byline: "Kertojana: {name}" (name stands alone). Print Pack: "Tulostuspaketti".
 - Word search words keep Finnish letters Ä and Ö (the normalizer maps them to A and O for the grid).
 
+### العربية (ar) - health sentences by key
+
+Native review: not yet done (`nativeReviewed: false`). Character names: ووبلي (Wobbly) and سباركي (Sparky); no pronouns or articles for them.
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (جسمي يرتجف) |
+| storyA | versions.3-5.pages.2 | F6 (يخبر شخصًا بالغًا فورًا) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (يتبع الخطة، استراحة هادئة) |
+| storyA | versions.6-8.pages.1 | F6 (يداي ترتجفان، ساقاي متعبتان، عدم الثبات، انزعاج) |
+| storyA | versions.6-8.pages.3 | F6 (يخبر شخصًا بالغًا فورًا) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (الشخص البالغ يستمع، يتبعان الخطة معًا) |
+| storyA | versions.6-8.pages.8 | F6 (يخبر شخصًا بالغًا، يتبعان الخطة) |
+| storyA | versions.9-12.pages.1 | F6 (نفس العلامات) |
+| storyA | versions.9-12.pages.3 | F6 (يخبر شخصًا بالغًا فورًا) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (يتبعان الخطة معًا) |
+| storyA | versions.9-12.pages.10 | F6 (يخبر شخصًا بالغًا، يتبعان الخطة معًا) |
+| storyB | versions.6-8.pages.1 | F1 (مساعد خاص؛ السكر للطاقة) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (الصياغة نفسها) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (المشاعر طبيعية) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (اللعب والعناق) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (ليس خطأ أحد) |
+| guide | 4.siblings | F2 (لا يحدث بسبب شيء فعله أحد) |
+| guide | 7.team-questions | no health statement (questions to the team) |
+| school | teacher | no health statement (written plan, family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+Gendered-form and wording decisions (ar):
+- First person is written only with verbs (أخبرت، شعرت، جلست، تصرفت، تحليت), which carry no gender in the 1st person singular; no gendered first-person adjective, participle or noun is used.
+- Feeling words are nouns (فرح، فخر، شجاعة، هدوء، حماس، خجل، قلق، خوف، غضب، حزن، تعب، إحباط). Prompts use 1st-person verbs (يمكنني، أخاف، أتطلع) and never address the child with a gendered 2nd-person form.
+- Wobbly and Sparky take no pronoun and no article; their names are repeated. Verb agreement is non-human only (ووبلي as a cloud, سباركي as a star); no هي/هو/لها/له refer to them.
+- People: الطفل (generic), الكبار, شخص بالغ, الشخص البالغ, الوالدان, الأهل, الإخوة والأخوات, الأصدقاء, الهيئة التعليمية, مقدمو الرعاية, الأجداد, زملاء الصف, التلميذ. Avoided: مريض, مصاب, داء, مريض سكري, مريض (patient).
+- Condition name: "السكري من النمط الأول" (no "داء" or "مرض"); "الأنسولين" only in `facts.js`; F1 outside `facts.js` uses "مساعد خاص".
+- Everyday term: "سكر الدم". Byline: "برواية: {name}" (name stands alone). Print Pack: "حزمة الطباعة".
+- Word search is disabled for Arabic (D7); the word lists are kept only for structural parity with English.
+- Egyptian/neutral simplification: verbs such as "تسبّب" are used for causes, never "هو السبب", so negated reassurance ("لم تكن أنت السبب") passes the lint.
+
 ## Checklist for a pediatric diabetes professional
 
 - [ ] Facts F1-F8 match current, plain-language guidance for young children and families.

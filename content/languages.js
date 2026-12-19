@@ -90,7 +90,7 @@ export default [
     nativeName: 'العربية',
     dir: 'rtl',
     locale: 'ar',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.0,
