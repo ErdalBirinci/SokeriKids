@@ -3,8 +3,28 @@
 The automated checks (`node scripts/verify.mjs`, `node tests/run.mjs`) run in Node only. They do not render
 pages in a real browser: V9 (SVG art kit), V12 (every route and item) and the art and print unit tests use the
 minimal DOM stub in `scripts/lib/dom-stub.mjs`, which checks structure, attributes and text, not pixels or paper.
-The checks below need a person with a browser and a printer. Screens were built without visual rendering in this
-environment, so none of the visual items below were verified by the build agent.
+The checks below need a person with a browser and a printer. Most visual items below were not verified.
+A browser tour on 2026-12-19 (packaged Chromium, desktop viewport, local server at http://127.0.0.1:8123/) checked
+the items in the next section. Print preview, other browsers, phones, offline, screen readers and native review
+remain unchecked.
+
+## Checked in the 2026-12-19 browser tour (desktop Chromium only)
+
+- [x] All 11 routes open with no console errors and HTTP 200 for every request.
+- [x] No broken internal links; every `#route` link resolves; no external links exist.
+- [x] English interactive flows: online coloring (fill, eraser, undo, redo, reset, print colored page), puzzles for all
+      three bands (show/hide answer, new puzzle, print with and without answers), all five story readers page by page,
+      feelings / certificates / family guide / school print buttons, Print Pack counts and print page count, Settings
+      (name saved and shown on certificates, text size, spacing, ink saver, Letter paper, reset confirm and cancel).
+- [x] Arabic: `lang="ar" dir="rtl"` on every route, no horizontal screen overflow, RTL layout checked on screenshots
+      of home, puzzles, story reader, family guide, pack, settings and online coloring; word search not offered in
+      ages 9-12 (4 puzzle cards); review notice appears and can be dismissed.
+- [x] Arabic preview bug (D24) found and fixed: print-page previews in cards now anchor to the right in RTL and are
+      visible on home, coloring, feelings, certificates, family guide and school.
+- [x] tr, es, fr, de, fi quick pass (home, puzzles, family, pack, online coloring): no view error, no overflow, no bad text.
+- [ ] Not checked in the tour: real print dialog and print preview, PNG download, character customizer, emergency number
+      field, language suggestion banner, touch/mobile widths, Firefox, Safari, iOS Safari, screen readers, light mode,
+      keyboard-only pass, offline/PWA.
 
 ## Setup
 
