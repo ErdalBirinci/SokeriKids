@@ -59,6 +59,9 @@ node tests/run.mjs
 
 or `npm run verify` and `npm test`. Both exit non-zero on any failure.
 
+GitHub Actions runs the same two commands on every push and every pull request
+(`.github/workflows/checks.yml`, Node.js 24, no npm install needed).
+
 `verify.mjs` runs checks V1-V14:
 
 - V1 registry, key parity, placeholder parity, item counts against English

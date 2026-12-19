@@ -87,4 +87,5 @@ A commit is made after each green phase.
 - [x] Re-run verify + tests, update FINAL_REPORT.md, DECISIONS.md (D1-D26), QA_CHECKLIST.md, README.md
 - [ ] Native-speaker review of each language (needs people; flags stay false until then)
 - [ ] Pediatric diabetes expert review (needs a person; `reviewedBy` stays null until then)
+- [x] GitHub Actions workflow `.github/workflows/checks.yml` runs `node scripts/verify.mjs` and `node tests/run.mjs` on every push and pull request
 - [ ] Physical print, real phones, Firefox/Safari/iOS Safari, screen reader and full keyboard pass (manual QA_CHECKLIST.md)
