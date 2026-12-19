@@ -52,8 +52,8 @@ A commit is made after each green phase.
 - [x] Exit: checks green (interaction itself needs a real browser; see QA_CHECKLIST.md)
 
 ## Phase 8a: Turkish (tr)
-- [ ] Content files natively, lint-terms/tr.js, palette, names override (Titri, Pırıl)
-- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+- [x] Content files natively, lint-terms/tr.js, palette, names override (Titri, Pırıl)
+- [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8b: Spanish (es)
 - [ ] Content files natively, lint-terms/es.js, palette

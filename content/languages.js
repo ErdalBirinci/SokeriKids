@@ -30,7 +30,7 @@ export default [
     nativeName: 'Türkçe',
     dir: 'ltr',
     locale: 'tr',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.15,
