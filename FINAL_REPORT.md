@@ -1,6 +1,6 @@
 # Final Report - Sokeri Kids
 
-Date: December 19, 2026. Spec: v2 global edition. Repository: git repository with remote origin `ErdalBirinci/SokeriKids` on GitHub, 12 commits, published at https://erdalbirinci.github.io/SokeriKids/.
+Date: December 19, 2026. Spec: v2 global edition. Repository: git repository with remote origin `ErdalBirinci/SokeriKids` on GitHub, published at https://erdalbirinci.github.io/SokeriKids/.
 
 ## 1. What was built
 
