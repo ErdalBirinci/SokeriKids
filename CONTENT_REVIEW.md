@@ -133,6 +133,64 @@ Gendered-form and wording decisions (tr):
 - Byline is "Anlatan: {name}" so the name stands alone with no case ending.
 - Rests on L1-L14 lint (`scripts/lint-terms/tr.js`): no "hasta", "şeker hastası", "diyabetik", "tedavi", "iyileşir", "geçer" etc. in the content.
 
+### Español (es) - health sentences by key
+
+Native review: not yet done (`nativeReviewed: false`). Character names: Wobbly and Sparky (no pronouns or gendered articles).
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (cuerpo flojo y tembloroso) |
+| storyA | versions.3-5.pages.2 | F6 (avisa a su persona adulta, siguen el plan) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (plan en equipo, descansa) |
+| storyA | versions.6-8.pages.1 | F6 (manos tiemblan, piernas cansadas, flojera, mal humor) |
+| storyA | versions.6-8.pages.3 | F6 (avisa enseguida a su persona adulta) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (la persona adulta escucha, plan en equipo) |
+| storyA | versions.6-8.pages.7 | F6 (avisa a una persona adulta, sigue el plan) |
+| storyA | versions.9-12.pages.1 | F6 (manos tiemblan, piernas pesan, flojera, mal humor, cansancio) |
+| storyA | versions.9-12.pages.3 | F6 (avisa enseguida, mantiene la calma) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (plan en equipo, descansa) |
+| storyA | versions.9-12.pages.10 | F6 (avisa a una persona adulta, sigue el plan en equipo) |
+| storyB | versions.6-8.pages.1 | F1 (ayuda especial; azúcar para tener energía) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (misma formulación) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (las emociones son normales) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (jugar, abrazos) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (no es culpa de nadie) |
+| guide | 4.siblings | F2 (no aparece por nada que nadie haya hecho) |
+| guide | 7.team-questions | no health statement (questions to the team) |
+| school | teacher | no health statement (written plan, family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+Gendered-form and wording decisions (es):
+- No first-person gendered adjectives or participles: feelings cards use nouns (Alegria, Orgullo, Valentia, Calma, Ilusion, Timidez, Preocupacion, Miedo, Enfado, Tristeza, Cansancio, Frustracion); first-person lines use verbs and nouns ("Me ha dado orgullo", "He tenido alegria", "He notado flojera y cansancio", "Puedo sentir orgullo").
+- "juntos" (gendered first-person plural) is replaced by "en equipo" or "en familia" everywhere.
+- People: "personas adultas", "la criatura", "las madres y los padres", "hermanos y hermanas", "amigos y amigas", "abuelas, abuelos y personas cuidadoras", "equipo docente". No "nino/otro" generic singular.
+- Wobbly and Sparky: no pronouns and no articles. "Wobbly tiene una forma blanda y redonda", "Sparky tiene forma de estrella pequena"; labels "Wobbly, nube blanda y amistosa", "Sparky, estrella guia amistosa".
+- Facts F1 outside `facts.js` use "ayuda especial" (special helper) as decided in D13; "insulina" only in `facts.js`.
+- Everyday term: "el azucar en la sangre". Byline: "Lo cuenta: {name}" (name stands alone).
+
 ## Checklist for a pediatric diabetes professional
 
 - [ ] Facts F1-F8 match current, plain-language guidance for young children and families.

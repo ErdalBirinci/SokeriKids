@@ -54,7 +54,7 @@ export default [
     nativeName: 'Español',
     dir: 'ltr',
     locale: 'es',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.25,

@@ -56,8 +56,8 @@ A commit is made after each green phase.
 - [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8b: Spanish (es)
-- [ ] Content files natively, lint-terms/es.js, palette
-- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+- [x] Content files natively, lint-terms/es.js, palette
+- [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8c: French (fr)
 - [ ] Content files natively, lint-terms/fr.js, palette, typography spacing
