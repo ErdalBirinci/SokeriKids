@@ -64,8 +64,8 @@ A commit is made after each green phase.
 - [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8d: German (de)
-- [ ] Content files natively, lint-terms/de.js, palette
-- [ ] Enable after checks pass, CONTENT_REVIEW.md update, commit
+- [x] Content files natively, lint-terms/de.js, palette
+- [x] Enable after checks pass, CONTENT_REVIEW.md update, commit
 
 ## Phase 8e: Finnish (fi)
 - [ ] Content files natively, lint-terms/fi.js, palette

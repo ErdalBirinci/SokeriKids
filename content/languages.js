@@ -66,7 +66,7 @@ export default [
     nativeName: 'Deutsch',
     dir: 'ltr',
     locale: 'de',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.3,

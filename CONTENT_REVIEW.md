@@ -250,6 +250,65 @@ Gendered-form and wording decisions (fr):
 - Everyday term: "le sucre dans le sang". Byline: "Raconté par : {name}" (name stands alone).
 - Typography: narrow no-break spaces (U+202F) before ? ! : ; in every French string.
 
+### Deutsch (de) - health sentences by key
+
+Native review: not yet done (`nativeReviewed: false`). Character names: Wobbly and Sparky (no pronouns or articles).
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (Körper wackelig und zittrig) |
+| storyA | versions.3-5.pages.2 | F6 (sagt es sofort einer erwachsenen Person, befolgt den Plan) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (Plan gemeinsam befolgt, ruhige Pause) |
+| storyA | versions.6-8.pages.1 | F6 (Hände zittern, Beine müde, wackelig, gereizt) |
+| storyA | versions.6-8.pages.3 | F6 (sagt es sofort einer erwachsenen Person) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (erwachsene Person hört zu, Plan gemeinsam befolgt) |
+| storyA | versions.6-8.pages.7 | F6 (sagt es einer erwachsenen Person, befolgt den Plan) |
+| storyA | versions.9-12.pages.1 | F6 (Hände zittern, Beine schwer, wackelig, gereizt, müde) |
+| storyA | versions.9-12.pages.3 | F6 (sagt es sofort einer erwachsenen Person) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (Plan gemeinsam befolgt, ruht sich aus) |
+| storyA | versions.9-12.pages.10 | F6 (sagt es einer erwachsenen Person, befolgt den Plan gemeinsam) |
+| storyB | versions.6-8.pages.1 | F1 (besondere Hilfe; Zucker als Energie) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (gleiche Formulierung) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (Gefühle sind normal) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (spielen, kuscheln) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (niemandes Schuld) |
+| guide | 4.siblings | F2 (nicht durch etwas verursacht, das jemand getan hat) |
+| guide | 7.team-questions | no health statement (questions to the team) |
+| school | teacher | no health statement (written plan, family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+Gendered-form and wording decisions (de):
+- Feeling words and face labels are nouns (Freude, Stolz, Mut, Ruhe, Aufregung, Schüchternheit, Sorge, Angst, Wut, Traurigkeit, Müdigkeit, Frustration); no declinable first-person adjective or noun is used.
+- Certificates avoid gendered nouns ("Ich habe einer erwachsenen Person gesagt...", "Heute habe ich Geduld gezeigt").
+- Wobbly and Sparky take no pronoun and no article: "Wobbly hat eine weiche, runde Form", "Wobbly hat mir Hallo gesagt", "Sparky hat die Form eines kleinen Sterns", "Sparky hat mich gefragt"; labels "Wobbly, weiche, freundliche Wolke", "Sparky, freundlicher Leitstern".
+- People: "Erwachsene", "eine erwachsene Person", "das Kind", "die Eltern", "die Geschwister", "Bruder oder Schwester", "Freunde und Freundinnen", "Lehrkräfte", "Betreuungspersonen", "Großeltern". Avoided: "der Freund", "der Lehrer", "der Patient", "der Diabetiker".
+- Facts F1 outside `facts.js` use "eine besondere Hilfe" (special helper) per D13; "Insulin" only in `facts.js`.
+- Everyday term: "Blutzucker". Byline: "Erzählt von: {name}" (name stands alone).
+- Word search words use German uppercase with Ä, Ö, Ü and never ß ("LÄCHELN", "GLÜCK").
+
 ## Checklist for a pediatric diabetes professional
 
 - [ ] Facts F1-F8 match current, plain-language guidance for young children and families.
