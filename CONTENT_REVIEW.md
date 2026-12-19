@@ -309,6 +309,65 @@ Gendered-form and wording decisions (de):
 - Everyday term: "Blutzucker". Byline: "Erzählt von: {name}" (name stands alone).
 - Word search words use German uppercase with Ä, Ö, Ü and never ß ("LÄCHELN", "GLÜCK").
 
+### Suomi (fi) - health sentences by key
+
+Native review: not yet done (`nativeReviewed: false`). Character names: Wobbly and Sparky (no grammatical gender in Finnish; no pronouns or articles for them).
+
+| File | Key | Relies on |
+|------|-----|-----------|
+| facts | f1 | F1 |
+| facts | f2 | F2 |
+| facts | f3 | F3 |
+| facts | f4 | F4 |
+| facts | f5 | F5 |
+| facts | f6 | F6 |
+| facts | f7 | F7 |
+| facts | f8 | F8 |
+| storyA | versions.3-5.pages.1 | F6 (keho tuntuu huter alta, Wobbly) |
+| storyA | versions.3-5.pages.2 | F6 (kertoo heti aikuiselle) |
+| storyA | versions.3-5.pages.3 | F5 + F6 (noudattaa suunnitelmaa yhdessä, lepää) |
+| storyA | versions.6-8.pages.1 | F6 (kädet tärisivät, jalat väsyneet, hutera, ärtynyt) |
+| storyA | versions.6-8.pages.3 | F6 (kertoo heti aikuiselle) |
+| storyA | versions.6-8.pages.4 | F5 + F6 (aikuinen kuuntelee, noudattaa suunnitelmaa yhdessä) |
+| storyA | versions.6-8.pages.8 | F6 (kertoo aikuiselle, noudattaa suunnitelmaa) |
+| storyA | versions.9-12.pages.1 | F6 (samat oireet) |
+| storyA | versions.9-12.pages.3 | F6 (kertoo heti aikuiselle) |
+| storyA | versions.9-12.pages.4 | F5 + F6 (noudattaa suunnitelmaa yhdessä) |
+| storyA | versions.9-12.pages.10 | F6 (kertoo aikuiselle, noudattaa suunnitelmaa yhdessä) |
+| storyB | versions.6-8.pages.1 | F1 (erityinen apulainen; sokeri energiana) |
+| storyB | versions.6-8.pages.2 | F3 |
+| storyB | versions.6-8.pages.3 | F2 + F4 |
+| storyB | versions.6-8.pages.4 | F5 |
+| storyB | versions.6-8.pages.5 | F8 |
+| storyB | versions.9-12.pages.1 | F1 (sama muotoilu) |
+| storyB | versions.9-12.pages.2 | F2 |
+| storyB | versions.9-12.pages.3 | F3 |
+| storyB | versions.9-12.pages.4 | F4 |
+| storyB | versions.9-12.pages.5 | F5 |
+| storyB | versions.9-12.pages.6 | F8 |
+| guide | 1.welcome | F7 (tunteet ovat normaaleja) |
+| guide | 2.what-to-say examples 3-5 | F5, F2 + F4, F8 (leikkiä, halata) |
+| guide | 2.what-to-say examples 6-8 | F1, F2 + F4, F5, F7 |
+| guide | 2.what-to-say examples 9-12 | F1, F2 + F3, F5, F8 |
+| guide | 3.feelings-parents | F4 (ei kenenkään syytä) |
+| guide | 4.siblings | F2 (ei johdu mistään, mitä joku on tehnyt) |
+| guide | 7.team-questions | no health statement (questions to the team) |
+| school | teacher | no health statement (written plan, family or emergency services) |
+| school | sibling.facts | F1, F2, F3, F4, F8 |
+| school | classPoster.facts | F1, F2, F3, F4, F5, F8 |
+| school | bagList | no health statement (fill in with the diabetes team) |
+| ui | about.notText | safety statement (not medical advice) |
+| ui | disclaimer | safety statement (not medical advice) |
+
+Gendered-form and wording decisions (fi):
+- Finnish has no grammatical gender and no gendered third-person pronoun, so no agreement changes were needed.
+- Person-first phrasing everywhere: "lapsi, jolla on tyypin 1 diabetes" instead of "diabeetikko" or "diabeettinen lapsi". The verbs "sairastaa" and "sairastua" and the nouns "sairas", "potilas" and "tauti" are avoided in content and listed in `scripts/lint-terms/fi.js`.
+- Wobbly and Sparky: no pronoun, no article; "Wobbly on muodoltaan pehmeä ja pyöreä", "Wobblylla on lempeät kasvot", "Sparky on muodoltaan pieni tähti".
+- Adults: "aikuinen", "vanhemmat", "isovanhemmat", "hoitajat", "opettaja", "sisarukset", "luokkatoveri", "ystävät" (gender-neutral).
+- Facts F1 outside `facts.js` use "erityinen apulainen" (special helper) per D13; "insuliini" only in `facts.js`.
+- Everyday term: "verensokeri". Byline: "Kertojana: {name}" (name stands alone). Print Pack: "Tulostuspaketti".
+- Word search words keep Finnish letters Ä and Ö (the normalizer maps them to A and O for the grid).
+
 ## Checklist for a pediatric diabetes professional
 
 - [ ] Facts F1-F8 match current, plain-language guidance for young children and families.

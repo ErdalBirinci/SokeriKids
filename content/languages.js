@@ -42,7 +42,7 @@ export default [
     nativeName: 'Suomi',
     dir: 'ltr',
     locale: 'fi',
-    enabled: false,
+    enabled: true,
     isDefault: false,
     nativeReviewed: false,
     lengthFactor: 1.25,
