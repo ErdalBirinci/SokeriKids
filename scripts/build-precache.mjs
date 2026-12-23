@@ -25,7 +25,8 @@ export function computeVersion(files) {
   for (const f of files) {
     hash.update(f);
     hash.update('\0');
-    hash.update(fs.readFileSync(path.join(ROOT, f)));
+    // Hash LF-normalised text so Windows and Linux checkouts get the same version.
+    hash.update(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n'));
     hash.update('\0');
   }
   return hash.digest('hex').slice(0, 12);
