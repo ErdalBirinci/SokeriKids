@@ -77,7 +77,7 @@ export function checkV11() {
     }
   });
   if (total > 5 * 1024 * 1024) errors.push('repository is ' + (total / 1024 / 1024).toFixed(2) + ' MB; limit is 5 MB');
-  for (const doc of ['README.md', 'SPEC.md', 'TODO.md', 'DECISIONS.md', 'CONTENT_REVIEW.md', 'QA_CHECKLIST.md', 'FINAL_REPORT.md', 'LICENSE-CODE', 'LICENSE-CONTENT']) {
+  for (const doc of ['README.md', 'SPEC.md', 'TODO.md', 'DECISIONS.md', 'CONTENT_REVIEW.md', 'QA_CHECKLIST.md', 'FINAL_REPORT.md', 'LICENSE']) {
     if (!fs.existsSync(path.join(ROOT, doc))) errors.push('required document is missing: ' + doc);
   }
   return { id: 'V11', title: 'Repo size, no binary files, JS line counts', errors, warnings, info: count + ' files, ' + (total / 1024).toFixed(1) + ' KB' };

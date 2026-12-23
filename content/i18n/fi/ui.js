@@ -279,7 +279,7 @@ export default {
     factsTitle: 'Käyttämämme faktat',
     factsIntro: 'Jokainen tämän sivuston terveyslause tulee tästä lyhyestä listasta. Emme lisää mitään muuta.',
     licenseTitle: 'Lisenssi',
-    licenseText: 'Koodi on jaettu MIT-lisenssillä. Sisältö on jaettu CC BY-NC 4.0 -lisenssillä. Voit tulostaa ja jakaa sivuja ei-kaupalliseen käyttöön.',
+    licenseText: 'Kaikki koodi ja sisältö on jaettu MIT-lisenssillä. Voit käyttää, tulostaa, jakaa ja muokata sivuja myös kaupalliseen käyttöön.',
     creditsTitle: 'Tekijät',
     author: 'Tekijä',
     contact: 'Yhteystiedot',

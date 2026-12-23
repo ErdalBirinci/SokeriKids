@@ -280,7 +280,7 @@ export default {
     factsTitle: 'Kullandığımız bilgiler',
     factsIntro: 'Bu sitedeki her sağlık cümlesi bu kısa listeden gelir. Bunun dışında bir şey eklemeyiz.',
     licenseTitle: 'Lisans',
-    licenseText: 'Kod MIT Lisansı ile paylaşılır. İçerik CC BY-NC 4.0 ile paylaşılır. Sayfaları ticari olmayan kullanım için yazdırabilir ve paylaşabilirsiniz.',
+    licenseText: 'Tüm kod ve içerik MIT Lisansı ile paylaşılır. Sayfaları ticari kullanım dahil kullanabilir, yazdırabilir, paylaşabilir ve uyarlayabilirsiniz.',
     creditsTitle: 'Katkıda bulunanlar',
     author: 'Yazar',
     contact: 'İletişim',

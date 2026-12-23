@@ -280,7 +280,7 @@ export default {
     factsTitle: 'The facts we use',
     factsIntro: 'Every health sentence on this site comes from this short list. We add nothing else.',
     licenseTitle: 'License',
-    licenseText: 'Code is shared under the MIT License. Content is shared under CC BY-NC 4.0. You may print and share pages for non-commercial use.',
+    licenseText: 'All code and content are shared under the MIT License. You may use, print, share and adapt the pages, including for commercial use.',
     creditsTitle: 'Credits',
     author: 'Author',
     contact: 'Contact',

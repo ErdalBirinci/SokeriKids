@@ -127,10 +127,9 @@ npm run precache
 
 This regenerates `precache-manifest.js` with a new content hash (cache version). Commit the regenerated file with your change. `verify.mjs` (V10) fails if the precache list is stale or does not match the real files.
 
-## License notes
+## License
 
-- Code: MIT License (`LICENSE-CODE`).
-- Content (text, translations, artwork): CC BY-NC 4.0 (`LICENSE-CONTENT`). The owner may change this license file if needed.
+- All code and content (text, translations, artwork) are released under the MIT License (`LICENSE`).
 - The site includes no third-party libraries, fonts, images or analytics.
 
 ## PNG icons

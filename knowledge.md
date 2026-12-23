@@ -28,4 +28,4 @@ It offers emotional support, play and printable materials only. It gives no medi
 - `js/`: core modules (router, i18n, storage, print, ...), `js/art/` (SVG kit), `js/puzzles/` (generators), `js/views/` (one file per screen).
 - `css/`: design tokens, base, layout, components, print styles.
 - `scripts/`: verify, lint, serve, precache. `tests/`: unit tests.
-- `docs` live at the repository root: README, SPEC, TODO, DECISIONS, CONTENT_REVIEW, QA_CHECKLIST, FINAL_REPORT, licenses.
+- `docs` live at the repository root: README, SPEC, TODO, DECISIONS, CONTENT_REVIEW, QA_CHECKLIST, FINAL_REPORT, license.

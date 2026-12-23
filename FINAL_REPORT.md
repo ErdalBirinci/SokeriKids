@@ -17,7 +17,7 @@ Included:
 - Print Pack: category selection, live page count, warning above 60 pages, cover page, prints each puzzle with and without its answer key. Full pack pages: 46 (3-5), 58 (6-8), 64 (9-12), 60 (9-12 with word search disabled).
 - Settings: language, optional child's name, age band, paper size (A4/Letter), optional emergency number, ink saver, text size, reading spacing, character customizer, "Reset everything".
 - PWA: manifest, SVG icons, generated precache list, service worker, update banner, offline use after the first visit.
-- About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, licenses, language review status.
+- About and safety page: what the site is and is not, privacy, the eight facts behind every health sentence, license, language review status.
 - Accessibility baseline: skip link, landmarks, logical headings, visible focus, 48 px touch targets, reduced motion, dark mode, logical CSS for RTL, bidirectional text helpers for names.
 - Documentation: README, CONTENT_REVIEW.md, DECISIONS.md (D1-D32), TODO.md, QA_CHECKLIST.md, this report.
 

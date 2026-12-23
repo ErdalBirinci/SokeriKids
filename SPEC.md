@@ -141,5 +141,5 @@ Phase 0 setup, 1 foundation, 2 art kit, 3 coloring, 4 puzzles, 5 English content
 
 README covers purpose, safety, features, privacy, languages and review status, local run, checks, GitHub Pages
 deployment, adding a language, marking native review, editing character names and theme, precache version,
-licenses, PNG icon note, expert review and reviewedBy. Done means all checks green, every enabled language
+license, PNG icon note, expert review and reviewedBy. Done means all checks green, every enabled language
 complete, no forbidden content, no gendered first-person forms, QA_CHECKLIST.md and FINAL_REPORT.md complete.

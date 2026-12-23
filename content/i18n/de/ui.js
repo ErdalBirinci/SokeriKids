@@ -280,7 +280,7 @@ export default {
     factsTitle: 'Die Fakten, die wir nutzen',
     factsIntro: 'Jeder Gesundheitssatz auf dieser Seite stammt aus dieser kurzen Liste. Wir fügen nichts anderes hinzu.',
     licenseTitle: 'Lizenz',
-    licenseText: 'Der Code steht unter der MIT-Lizenz. Die Inhalte stehen unter CC BY-NC 4.0. Du darfst Seiten für nicht kommerzielle Zwecke drucken und teilen.',
+    licenseText: 'Der gesamte Code und alle Inhalte stehen unter der MIT-Lizenz. Du darfst die Seiten nutzen, drucken, teilen und anpassen, auch für kommerzielle Zwecke.',
     creditsTitle: 'Mitwirkende',
     author: 'Autor',
     contact: 'Kontakt',

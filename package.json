@@ -1,6 +1,7 @@
 {
   "name": "sokeri-kids",
   "version": "2.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Sokeri Kids: a free, privacy-first, static site with printable and interactive materials for young children with type 1 diabetes and their families.",

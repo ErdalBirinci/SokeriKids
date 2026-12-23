@@ -281,7 +281,7 @@ export default {
     factsTitle: 'Les faits que nous utilisons',
     factsIntro: 'Chaque phrase de santé de ce site vient de cette courte liste. Nous n’ajoutons rien d’autre.',
     licenseTitle: 'Licence',
-    licenseText: 'Le code est partagé sous licence MIT. Le contenu est partagé sous licence CC BY-NC 4.0. Tu peux imprimer et partager les pages pour un usage non commercial.',
+    licenseText: 'Tout le code et le contenu sont partagés sous licence MIT. Tu peux utiliser, imprimer, partager et adapter les pages, y compris à des fins commerciales.',
     creditsTitle: 'Crédits',
     author: 'Auteur',
     contact: 'Contact',
